@@ -1,0 +1,127 @@
+[
+  {
+    "id": "issue-468",
+    "nummer": 468,
+    "titel": "Kleur wordt niet toegepast op opgeslagen nodes",
+    "fase": 2,
+    "beroepstaken": ["D-1", "G-c"],
+    "type": ["Bug"],
+    "onderdelen": ["Netmap", "Mindmap"],
+    "beschrijving": "De kleur werd alleen toegepast op pendingNodes. Bij reeds opgeslagen nodes was de ingestelde kleur niet zichtbaar.",
+    "bijdrage": "Ik heb het probleem zelfstandig gesignaleerd en als bug geregistreerd in Gitea. Hierbij heb ik beschreven welk onderdeel van de applicatie werd getroffen en wat het probleem was, zodat het probleem duidelijk kon worden onderzocht en opgelost.",
+    "reflectie": "Door deze bug zelf te signaleren en als issue te registreren, heb ik geleerd hoe belangrijk het is om problemen duidelijk vast te leggen. Hierdoor kunnen andere teamleden het probleem begrijpen en kan de oplossing gestructureerd worden opgepakt. Ik heb hiermee bijgedragen aan het verbeteren van de kwaliteit van DTime en geleerd om kritischer naar bestaande functionaliteiten te kijken.",
+    "gekoppelde_prs": [477],
+    "status": "Closed",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/issues/468",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/issue-468.png",
+        "onderschrift": "Hierbij een foto als bewijs dat er een issue is gemaakt van de bug"
+      }
+    ]
+  },
+  {
+    "id": "issue-398",
+    "nummer": 398,
+    "titel": "Eigen NodeTemplates aanmaken",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1"],
+    "type": ["Feature", "Requirements"],
+    "beschrijving": "Het issue beschrijft de behoefte om gebruikers de mogelijkheid te geven hun eigen NodeTemplates aan te maken. Hierdoor kunnen gebruikers zelf bepalen hoe hun nodes eruitzien en aan welk NodeType deze gekoppeld worden. De functionaliteit moet beschikbaar zijn vanuit de Netmap, Mindmap en NodePropertiesPanel.",
+    "korte_beschrijving": "Requirements opgesteld voor het aanmaken van eigen NodeTemplates, inclusief naam, kleur en koppeling aan een NodeType.",
+    "gebruikersbehoefte": "Als gebruiker wil ik via een knop mijn eigen NodeTemplates kunnen aanmaken, zodat ik zelf kan bepalen hoe mijn nodes eruitzien en bij welk NodeType ze horen.",
+    "acceptatiecriteria": [
+      "Als gebruiker wil ik via een knop de mogelijkheid hebben om een nieuwe Node Template aan te maken.",
+      "Als gebruiker wil ik bij het aanmaken van een Node Template een eigen naam kunnen opgeven.",
+      "Als gebruiker wil ik bij het aanmaken van een Node Template een kleur kunnen kiezen, zodat ik mijn nodes visueel kan onderscheiden.",
+      "Als gebruiker wil ik een Node Type kunnen selecteren waaraan mijn Node Template gekoppeld wordt.",
+      "Als gebruiker wil ik mijn aangemaakte Node Template kunnen opslaan, zodat deze beschikbaar wordt binnen de applicatie.",
+      "Als gebruiker wil ik een foutmelding krijgen wanneer verplichte gegevens ontbreken, zodat ik weet wat ik moet corrigeren."
+    ],
+    "functionele_requirements": [
+      "De gebruiker kan via een knop een nieuwe Node Template aanmaken.",
+      "De gebruiker kan een naam invoeren voor de Node Template.",
+      "De gebruiker kan een kleur kiezen voor de Node Template.",
+      "De gebruiker kan een bestaand Node Type selecteren.",
+      "De gebruiker kan de Node Template opslaan.",
+      "De gebruiker krijgt een foutmelding wanneer verplichte gegevens ontbreken.",
+      "De gebruiker krijgt een bevestiging wanneer de Node Template succesvol is aangemaakt.",
+      "De gebruiker kan de aangemaakte Node Template selecteren bij het aanmaken of bewerken van een node."
+    ],
+    "technische_requirements": [
+      "De frontend biedt een mogelijkheid om een nieuwe Node Template aan te maken via een knop en formulier of dialoogvenster.",
+      "Het formulier bevat invoervelden voor de naam en kleur van de Node Template.",
+      "Het formulier bevat een dropdown om een bestaand Node Type te selecteren.",
+      "De frontend valideert verplichte velden voordat het formulier wordt verzonden.",
+      "De backend biedt een API-endpoint voor het aanmaken van NodeTemplates.",
+      "De backend controleert of het opgegeven Node Type bestaat.",
+      "De backend slaat de Node Template op in de database en koppelt deze aan het geselecteerde Node Type.",
+      "De database ondersteunt het opslaan van de naam, kleur en koppeling naar het Node Type.",
+      "De backend geeft duidelijke foutmeldingen terug bij ongeldige invoer of fouten tijdens het opslaan.",
+      "Na succesvol aanmaken wordt de nieuwe Node Template beschikbaar in de lijst met Node Templates."
+    ],
+    "onderdelen": [
+      "Netmap",
+      "Mindmap",
+      "NodePropertiesPanel",
+      "Frontend",
+      "Backend",
+      "Database",
+      "NodeTemplates",
+      "NodeTypes"
+    ],
+    "bijdrage": "Ik heb de gebruikersbehoefte uitgewerkt in een concrete featurebeschrijving. Daarbij heb ik acceptatiecriteria opgesteld en de functionele en technische requirements beschreven. Hierbij heb ik rekening gehouden met de benodigde frontendfunctionaliteit, backendvalidatie, API-koppeling en databaseopslag. Ook heb ik beschreven hoe NodeTemplates aan bestaande NodeTypes gekoppeld moeten worden.",
+    "technische_keuzes": "Voor het aanmaken van NodeTemplates is gekozen voor een formulier met een naam, kleur en selectie van een bestaand NodeType. De backend moet verantwoordelijk zijn voor het controleren van de invoer en het bestaan van het geselecteerde NodeType. De database slaat de NodeTemplate op met een relatie naar het bijbehorende NodeType. Hierdoor kunnen NodeTemplates op een gestructureerde manier worden beheerd en opnieuw worden gebruikt binnen de Netmap.",
+    "reflectie": "Bij het opstellen van dit issue heb ik geleerd om een gebruikerswens verder uit te werken naar concrete acceptatiecriteria en technische requirements. Door de functionaliteit vanuit gebruikersperspectief te beschrijven en vervolgens de benodigde frontend-, backend- en databaseaanpassingen uit te werken, wordt duidelijker wat er gerealiseerd moet worden en wanneer de functionaliteit als voltooid kan worden beschouwd.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/issues/398",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/issue_398.png",
+        "onderschrift": "Hierbij een foto als bewijs dat er een issue is gemaakt van de bug"
+      }
+    ]
+  },
+  {
+    "id": "issue-509",
+    "nummer": 509,
+    "titel": "Functionaliteiten van de Mindmap beschikbaar maken in de Matrix",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "G-c"],
+    "type": ["Feature", "Requirements"],
+    "onderdelen": ["Matrix", "Mindmap", "Netmap"],
+    "beschrijving": "Het issue beschrijft de behoefte om de functionaliteiten van de Mindmap ook beschikbaar te maken binnen de Matrix. Hiervoor moet worden onderzocht welke functionaliteiten momenteel ontbreken in de Matrix ten opzichte van de Mindmap, zoals het weergeven van kleuren en het bekijken of aanpassen van details.",
+    "korte_beschrijving": "Onderzoeken welke functionaliteiten ontbreken in de Matrix ten opzichte van de Mindmap en deze functionaliteiten beschikbaar maken in de Matrix.",
+    "gebruikersbehoefte": "Als gebruiker wil ik dezelfde functionaliteiten die beschikbaar zijn in de Mindmap ook kunnen gebruiken in de Matrix, zodat ik nodes op beide manieren op dezelfde manier kan bekijken en beheren.",
+    "acceptatiecriteria": [
+      "De functionaliteiten van de Matrix zijn vergeleken met de functionaliteiten van de Mindmap.",
+      "Ontbrekende functionaliteiten in de Matrix zijn geïdentificeerd.",
+      "Nodekleuren kunnen in de Matrix worden weergegeven.",
+      "Details van nodes kunnen in de Matrix worden bekeken.",
+      "Details van nodes kunnen vanuit de Matrix worden aangepast."
+    ],
+    "functionele_requirements": [
+      "De Matrix biedt functionaliteiten die overeenkomen met de Mindmap.",
+      "Nodekleuren worden correct weergegeven in de Matrix.",
+      "Gebruikers kunnen details van nodes bekijken vanuit de Matrix.",
+      "Gebruikers kunnen details van nodes aanpassen vanuit de Matrix.",
+      "Ontbrekende functionaliteiten ten opzichte van de Mindmap worden geïdentificeerd en waar nodig geïmplementeerd."
+    ],
+    "technische_requirements": [
+      "De Matrix moet bestaande functionaliteiten van de Mindmap ondersteunen waar deze relevant zijn voor de Matrix.",
+      "Nodekleuren moeten correct worden verwerkt en weergegeven binnen de Matrix.",
+      "Nodegegevens en details moeten vanuit de Matrix toegankelijk zijn.",
+      "De Matrix moet ondersteuning bieden voor het aanpassen van nodegegevens.",
+      "De implementatie moet aansluiten op de bestaande structuur en functionaliteiten van DTime."
+    ],
+    "bijdrage": "Ik heb de gewenste functionaliteit en gebruikersbehoefte vastgelegd in een issue. Daarbij heb ik beschreven dat de Matrix dezelfde mogelijkheden moet bieden als de Mindmap en dat onderzocht moet worden welke functionaliteiten nog ontbreken. Ik heb voorbeelden genoemd van functionaliteiten die belangrijk zijn, zoals het weergeven van kleuren en het bekijken en aanpassen van details. Hierdoor is de gewenste uitbreiding duidelijk vastgelegd en kan het team de benodigde werkzaamheden verder onderzoeken en realiseren.",
+    "technische_keuzes": "De Matrix en Mindmap moeten zoveel mogelijk dezelfde functionaliteiten ondersteunen. Daarom is het belangrijk om de bestaande functionaliteiten van de Mindmap als uitgangspunt te gebruiken bij het onderzoeken en uitbreiden van de Matrix. Hierbij moet rekening worden gehouden met het weergeven van nodekleuren en het beschikbaar maken van nodegegevens en details.",
+    "reflectie": "Door deze gebruikersbehoefte als issue vast te leggen, heb ik geleerd om functionaliteiten vanuit het perspectief van de gebruiker te vergelijken tussen verschillende onderdelen van een applicatie. Het is belangrijk om niet alleen naar de bestaande functionaliteit te kijken, maar ook te onderzoeken waar gebruikers tegen beperkingen aanlopen. Door de gewenste functionaliteiten en voorbeelden duidelijk te beschrijven, kan het team gerichter onderzoeken wat nodig is om de Matrix verder uit te breiden. Hierdoor heb ik mijn vaardigheden in het analyseren van gebruikersbehoeften en het opstellen van requirements verder ontwikkeld.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/issues/509",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/issue_509.png",
+        "onderschrift": "Bewijs van het aangemaakte issue waarin de gewenste uitbreiding van de Matrix-functionaliteiten is beschreven."
+      }
+    ]
+  }
+]

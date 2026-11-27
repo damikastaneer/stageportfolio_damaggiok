@@ -1,0 +1,92 @@
+[
+  {
+    "id": "doc-002",
+    "titel": "Architectuurdocument",
+    "fase": 1,
+    "beroepstaken": ["C-1"],
+    "type": ["Document", "Architectuur"],
+    "beschrijving": "Documentatie van de softwarearchitectuur van DTime.",
+    "bijdrage": "Ik heb samen met mijn teamleden aan deze functionaliteit gewerkt. Binnen het team heb ik bijgedragen aan de analyse, ontwikkeling en/of het testen van de oplossing. We hebben de werkzaamheden onderling afgestemd en gezamenlijk keuzes gemaakt om tot het gewenste resultaat te komen.",
+    "bestandsnaam": "architectuurdocument.docx",
+    "bestand": "assets/documenten/fase_1/Architectuur Document.docx"
+  },
+  {
+    "id": "doc-003",
+    "titel": "Iteratiedocument Sprint 4",
+    "fase": 2,
+    "beroepstaken": ["F-1", "G-a", "G-c", "G-f"],
+    "type": ["Document", "Iteratiedocument", "Sprintdocumentatie"],
+    "beschrijving": "In dit iteratiedocument wordt beschreven welke werkzaamheden het team tijdens Sprint 4 van DTime heeft uitgevoerd. Het document behandelt onder andere de backend en database, beveiliging en autorisatie, de mindmap, validatie, codekwaliteit, testen en deployment. Ook worden problemen, oplossingen, reflecties en vervolgstappen beschreven.",
+    "bijdrage": "Ik heb als scrummaster het iteratiedocument van Sprint 4 opgesteld. Hiervoor heb ik de uitgevoerde werkzaamheden van het team verzameld, geordend en gedocumenteerd. Ik heb de bijdragen van de verschillende teamleden verwerkt in het document en de behaalde resultaten, problemen en vervolgstappen beschreven. De technische werkzaamheden en functionaliteiten zijn gezamenlijk door het team gerealiseerd.",
+    "reflectie": "Door het opstellen van dit iteratiedocument heb ik geleerd hoe belangrijk het is om de voortgang en resultaten van een sprint duidelijk vast te leggen. Ik heb geoefend met het structureren van informatie, het documenteren van teamwerk en het reflecteren op problemen en verbeterpunten. Hierdoor kan het team beter inzicht krijgen in de voortgang en aandachtspunten voor volgende sprints.",
+    "bestandsnaam": "Iteratiedocument Sprint 4.docx",
+    "bestand": "assets/documenten/fase_2/Iteratiedocument Sprint 4.docx"
+  },
+  {
+    "id": "doc-004",
+    "titel": "Formules Financieel Businessmodel",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "G-c"],
+    "type": ["Document", "Requirements", "Financieel Businessmodel"],
+    "beschrijving": "Document met de formules en berekeningen die vanuit de Product Owner zijn aangeleverd voor het financiële businessmodel van DTime.",
+    "bijdrage": "Ik heb de aangeleverde formules bestudeerd en gebruikt als uitgangspunt voor de implementatie van het financiële businessmodel. Hierbij heb ik de formules vertaald naar de technische werking van de applicatie.",
+    "bestandsnaam": "",
+    "bestand": "assets/documenten/fase_2/Iteratiedocument Sprint 4.docx"
+  },
+  {
+    "id": "doc-005",
+    "titel": "Pain & Gain Netmap Visualisatie",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "D-1", "G-c"],
+    "type": ["Document", "Requirements", "Visualisatie"],
+    "beschrijving": "Document waarin de gewenste veranderingen aan de visualisatie van de Pain & Gain Netmap worden beschreven.",
+    "bijdrage": "Ik heb het document gebruikt als uitgangspunt voor het begrijpen en realiseren van de gewenste veranderingen aan de Pain & Gain Netmap. Hierbij heb ik de beschreven visualisatie-eisen vertaald naar de functionaliteit en weergave binnen DTime.",
+    "bestandsnaam": "",
+    "bestand": "assets/documenten/fase_2/Iteratiedocument Sprint 4.docx"
+  },
+
+  {
+    "id": "doc-006",
+    "titel": "Security Agreement",
+    "fase": 1,
+    "beroepstaken": ["G-c"],
+    "type": ["Document", "Security", "Overeenkomst"],
+    "beschrijving": "Document waarin afspraken en aandachtspunten met betrekking tot de beveiliging van het project DTime zijn vastgelegd.",
+    "bijdrage": "Ik heb kennisgenomen van de gemaakte beveiligingsafspraken en deze gebruikt als uitgangspunt bij het uitvoeren van mijn werkzaamheden binnen het project.",
+    "bestandsnaam": "",
+    "bestand": ""
+  },
+  {
+    "id": "doc-007",
+    "titel": "Projectplan",
+    "fase": 1,
+    "beroepstaken": ["F-1", "G-a", "G-c"],
+    "type": ["Document", "Projectplan", "Planning"],
+    "beschrijving": "Projectplan waarin de doelstellingen, aanpak, planning, werkzaamheden en organisatie van het DTime-project worden beschreven.",
+    "bijdrage": "Ik heb samen met mijn teamleden gewerkt aan het project en het projectplan gebruikt als uitgangspunt voor de planning, taakverdeling en uitvoering van de werkzaamheden.",
+    "bestandsnaam": "assets/documenten/fase_1/Project Plan.docx",
+    "bestand": ""
+  },
+  {
+    "id": "doc-008",
+    "titel": "Iteratiedocument Sprint 1",
+    "fase": 1,
+    "beroepstaken": ["F-1", "G-a", "G-c", "G-f"],
+    "type": ["Document", "Iteratiedocument", "Sprintdocumentatie"],
+    "beschrijving": "Iteratiedocument waarin de werkzaamheden, resultaten, problemen en reflecties van Sprint 1 van het DTime-project worden beschreven.",
+    "bijdrage": "Ik heb bijgedragen aan de werkzaamheden binnen Sprint 1 en de sprintdocumentatie gebruikt om de voortgang, uitgevoerde werkzaamheden en behaalde resultaten inzichtelijk te maken.",
+    "bestandsnaam": "assets/documenten/fase_1/Iteratie document.docx",
+    "bestand": ""
+  },
+  {
+    "id": "doc-010",
+    "titel": "Stagedocument",
+    "fase": 2,
+    "beroepstaken": [],
+    "type": ["Document", "Stage", "Documentatie"],
+    "beschrijving": "Stagedocument waarin relevante informatie over mijn stage, werkzaamheden, afspraken en voortgang wordt vastgelegd.",
+    "bijdrage": "Ik heb het stagedocument gebruikt om relevante informatie over mijn stage en werkzaamheden vast te leggen en overzicht te houden over mijn ontwikkeling en voortgang tijdens de stage.",
+    "bestandsnaam": "Stagedocument.docx",
+    "bestand": "assets/documenten/fase_2/Stagedocument Damaggio Kastaneer.docx"
+  }
+]

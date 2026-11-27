@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "pr-462",
+    "nummer": 462,
+    "titel": "Node Shapes implementeren",
+    "fase": 2,
+    "beroepstaken": ["D-1", "C-1", "C-2", "A-1"],
+    "beschrijving": "Nodes en NodeTemplates hebben nu shapes. Elke Node heeft als Default de shape van de NodeTemplate, maar de shape van de Node kan veranderd worden, zonder dat het de NodeTemplate aantast en vice versa. Als de shape van een Node niet veranderd is bij het aanmaken zal het wel de shape van de NodeTemplate volgen, maar deze kan natuurlijk aangepast worden. Dit is nu ook te doen via de zijpaneel en de popups. Aangezien Pain of Gain nodes niet aangepast kunnen worden qua kleur en vorm, heb ik ervoor gezorgd dat deze dropdowns ook niet meer aanwezig zullen zijn bij het aanmaken of bewerken van zo een node.",
+    "korte_beschrijving": "Nodes en NodeTemplates ondersteunen nu verschillende shapes. Nodes kunnen hun eigen vorm krijgen of de vorm van hun template volgen.",
+    "bijdrage": "Ik heb de functionaliteit voor het instellen en aanpassen van Node Shapes geïmplementeerd.",
+    "gekoppelde_issues": ["#462", "#464", "#327"],
+    "wijzigingstype": ["Feature", "Tests"],
+    "onderdelen": [
+      "Netmap",
+      "Mindmap",
+      "NodePropertiesPanel",
+      "NodeTemplatePropertiesPanel",
+      "NodeCreatePopup",
+      "NodeEditPopup"
+    ],
+    "toegevoegd_verbeterd": "Nodes en NodeTemplates hebben nu shapes. Elke Node heeft als Default de shape van de NodeTemplate, maar de shape van de Node kan veranderd worden, zonder dat het de NodeTemplate aantast en vice versa. Als de shape van een Node niet veranderd is bij het aanmaken zal het wel de shape van de NodeTemplate volgen, maar deze kan natuurlijk aangepast worden. Dit is nu ook te doen via de zijpaneel en de popups. Aangezien Pain of Gain nodes niet aangepast kunnen worden qua kleur en vorm, heb ik ervoor gezorgd dat deze dropdowns ook niet meer aanwezig zullen zijn bij het aanmaken of bewerken van zo een node.",
+    "migrations": "Er zijn meerdere Alembic-migrations toegevoegd. Hierbij is een nieuwe shape-kolom toegevoegd aan zowel de Nodes- als NodeTemplates-tabellen, zodat iedere Node en NodeTemplate een eigen vorm kan opslaan. Hierdoor kan een Node standaard de shape van zijn NodeTemplate overnemen, maar ook onafhankelijk daarvan een eigen shape krijgen.",
+    "automated_tests": [
+      "Backend tests pass (pytest in backend/).",
+      "Tests toegevoegd of aangepast voor deze wijziging."
+    ],
+    "preconditions": [
+      "Gebruiker moet ingelogd zijn",
+      "Gebruiker moet een stabiele internetconnectie hebben",
+      "Gebruiker moet ten minste één intervention hebben",
+      "Een of meer nodes moeten beschikbaar zijn",
+      "Een of meer nodetemplates moeten aangemaakt zijn"
+    ],
+    "testscenario_s": [
+      {
+        "titel": "Test de vorm van een gemaakte Node",
+        "stappen": [
+          "Navigeer naar de interventionPage",
+          "Kies een intervention",
+          "Open de zijpaneel en sleep een nodetemplate naar de mindmapcanvas",
+          "Geef de node een gewenste kleur en vorm",
+          "Klik op de node en bewerk de kleur en vorm van de node"
+        ],
+        "verwacht_resultaat": "De kleur en vorm van de node horen direct veranderd te zijn nadat je op opslaan hebt geklikt."
+      },
+      {
+        "titel": "Verander een Node z'n vorm via de nodetemplate",
+        "stappen": [
+          "Sleep een nodetemplate op de mindmapcanvas via de zijpaneel",
+          "Geef de node alleen een naam en sla het op",
+          "Verander nu de vorm van de nodetemplate van de node"
+        ],
+        "verwacht_resultaat": "De nodes die geen eigen gekozen vorm hebben krijgen nu de vorm van de veranderde nodetemplate."
+      },
+      {
+        "titel": "Test de vorm van een nodetemplate",
+        "stappen": [
+          "Bewerk een nodetemplate",
+          "Verander de kleur en vorm",
+          "Maak nu een node met de bewerkte nodetemplate"
+        ],
+        "verwacht_resultaat": "De vorm en de kleur van de nodetemplate hoort veranderd te zijn als je nog een node ermee maakt."
+      },
+      {
+        "titel": "Test de kleur en vorm van een pain of gain node",
+        "stappen": [
+          "Maak een pain of gain node aan door een nodetemplate te slepen naar de mindmapcanvas via de zijpaneel",
+          "Pas een node of nodetemplate aan via de zijpaneel of popup"
+        ],
+        "verwacht_resultaat": "De kleur en vorm dropdowns horen niet meer te zichtbaar te zijn bij het aanmaken of aanpassen van een pain of gain node."
+      }
+    ],
+    "verwachte_resultaten": [
+      "De kleur en vorm van de node horen direct veranderd te zijn nadat je op opslaan hebt geklikt.",
+      "De nodes die geen eigen gekozen vorm hebben krijgen nu de vorm van de veranderde nodetemplate.",
+      "De vorm en de kleur van de nodetemplate hoort veranderd te zijn als je nog een node ermee maakt.",
+      "De kleur en vorm dropdowns horen niet meer te zichtbaar te zijn bij het aanmaken of aanpassen van een pain of gain node."
+    ],
+    "acceptatiecriteria": [
+      {
+        "tekst": "Als gebruiker moet ik de kleur en vorm kunnen kiezen, wanneer ik een nodetemplate maak",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker moet ik de kleur en vorm kunnen kiezen, wanneer ik een node aanmaak",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker moet ik de kleur en vorm kunnen aanpassen van een nodetemplate",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker moet ik de kleur en vorm kunnen aanpassen van een node",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker moet ik de dropdowns van kleur en vorm niet kunnen zien als ik een pain of gain aanpas of aanmaak. Dit moet niet te zien zijn in de zijpaneel of de popup",
+        "voltooid": true
+      }
+    ],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Ik had er eerst aan gedacht om de NodeShapes direct aan de NodeTypes te koppelen in nodeShapes.js. Dit bleek alleen niet de beste oplossingte zijn, omdat ik Nodes en NodeTemplates juist onafhankelijk van hun NodeType een eigen vorm wil kunnen geven. Daarom heb ik ervoor gekozen om alleen de shapes via een dictionary in de frontend aan te bieden en in de backend een aparte dictionary te gebruiken waarin de vormen aan de verschillende NodeTypes worden gekoppeld. Hierdoor krijgen de globale NodeTemplates automatisch de bedoelde vorm, zonder dat iedere Node of NodeTemplate verplicht aan een bepaalde vorm vast zit. Op deze manier blijft de logica gescheiden en is er meer flexibiliteit om individuele Nodes en NodeTemplates aan te passen. Mijn belangrijkste overweging hierbij was om de standaardvormen centraal te beheren, maar tegelijkertijd de vrijheid te behouden om individuele Nodes en NodeTemplates onafhankelijk aan te passen.",
+    "reflectie": "Tijdens deze branch heb ik veel geleerd over de logica achter Nodes, NodeTemplates en fixed type shapes. Vooral hoe je dit goed verwerkt in de code en hoe verschillende Vue-componenten met elkaar communiceren via props en computed properties. Ik heb ook geleerd hoe belangrijk het is dat Nodes apart van hun NodeTemplates aangepast kunnen worden. Een template dient als basis, maar een aangemaakte node moet zijn eigen instellingen kunnen hebben zonder dat het oorspronkelijke template verandert. Mijn belangrijkste leerpunt uit deze branch is dat goede softwareontwikkeling niet alleen draait om het toevoegen van functionaliteiten, maar vooral om het correct opzetten van de onderliggende logica. Door de scheiding tussen Nodes en NodeTemplates goed te begrijpen en toe te passen, heb ik meer inzicht gekregen in hoe je een onderhoudbare en uitbreidbare applicatie bouwt.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/490",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr-node-tabel.png",
+        "onderschrift": "Hierbij een foto van de Node tabel in Adminer, waarin je kunt zien dat er een shape kolom is toegevoegd."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pytest_node_templates.png",
+        "onderschrift": "Hierbij de resultaat van alle node_template pytests."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pytest_nodes.png",
+        "onderschrift": "Hierbij de resultaat van alle node pytests."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/node_template_shape_tests.png",
+        "onderschrift": "Hierbij een foto van de node_template_shape_tests, waarin je kunt zien dat er tests zijn toegevoegd voor de shape functionaliteit."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/node_shape_tests.png",
+        "onderschrift": "Hierbij een foto van de node_shape_tests, waarin je kunt zien dat er tests zijn toegevoegd voor de shape functionaliteit."
+      }
+    ]
+  },
+
+  {
+    "id": "pr-468",
+    "nummer": 468,
+    "titel": "Node Colors implementeren",
+    "fase": 2,
+    "beroepstaken": ["D-1", "D-2", "C-1", "C-2", "A-1"],
+    "type": ["Feature"],
+    "onderdelen": ["Netmap", "Mindmap"],
+    "beschrijving": "Nodes hebben nu een kleur. De kleur van de buitenrand, wordt nu ook automatisch berekend, zodat de kleur altijd contrast blijft en dat je de buitenrand en tekst goed kan zien.",
+    "gekoppelde_issues": [468],
+    "toegevoegd_verbeterd": "Nodes hebben nu een kleur. De kleur van de buitenrand wordt automatisch berekend, zodat er voldoende contrast blijft en de buitenrand en tekst goed zichtbaar zijn. Als de kleur van een NodeTemplate wordt gewijzigd, verandert de kleur van de bestaande Nodes ook.",
+    "migraties": "Er zijn databasewijzigingen toegevoegd om de color-kolom aan zowel de Nodes- als NodeTemplates-tabellen toe te voegen. Hierdoor kan iedere Node en NodeTemplate een eigen kleur opslaan. Nodes kunnen standaard de kleur van hun NodeTemplate overnemen, terwijl de kleur van bestaande Nodes wordt bijgewerkt wanneer de kleur van de NodeTemplate verandert.",
+    "geautomatiseerde_tests": "No automated tests needed (explain below)",
+    "preconditions": [
+      "Gebruiker moet ingelogd zijn",
+      "Gebruiker moet een stabiele internetconnectie hebben",
+      "Er moet een intervention gemaakt zijn",
+      "Er moeten meerdere nodes aanwezig zijn",
+      "De gebruiker moet een eigen NodeTemplate hebbben"
+    ],
+    "testscenario_s": [
+      "Navigeer naar de intervenitonsPage",
+      "Kies een intervention en klik erop",
+      "Als de gebruiker wilt, kan die meerdere nodetemplates maken",
+      "Geef iedere NodeTemplate verschillende kleuren",
+      "Maak een Node met een zelfgemaakte NodeTemplate door een NodeTemplate te slepen naar de MindmapCanvas"
+    ],
+    "verwachte_resultaten": [
+      "De gebruiker hoort nodes met verschillende kleuren te zien",
+      "Als de gebruiker een nodetemplate kleur verandert, hoort de kleur van de al aangemaakte nodes ook te veranderen",
+      "De tekst en buitenrand moeten goed leesbaar zijn"
+    ],
+    "acceptatiecriteria": [
+      "Als gebruiker wil ik een templatekleur aan een node kunnen toewijzen, zodat ik nodes visueel kan onderscheiden.",
+      "Als gebruiker wil ik dat de achtergrondkleur van een node overeenkomt met de gekozen templatekleur.",
+      "Als gebruiker wil ik dat de randkleur automatisch wordt aangepast aan de achtergrondkleur, zodat er voldoende contrast is.",
+      "Als gebruiker wil ik dat de tekstkleur automatisch wordt aangepast aan de achtergrondkleur, zodat de tekst goed leesbaar blijft.",
+      "Als gebruiker wil ik dat de automatisch gegenereerde rand- en tekstkleuren passen bij de kleurfamilie van de gekozen templatekleur.",
+      "Als gebruiker wil ik dat de status van een node zichtbaar blijft door een gestreepte rand bij de status 'Voorlopig' en een doorgetrokken rand bij de status 'Bevestigd'.",
+      "Als gebruiker wil ik dat de kleur- en statusweergave voor alle ondersteunde nodevormen correct werkt.",
+      "Als gebruiker wil ik dat Pain- en Gain-nodes hun bestaande vaste kleurinstellingen behouden.",
+      "Als gebruiker wil ik dat de gekozen templatekleur correct zichtbaar blijft nadat de mindmap opnieuw is geladen."
+    ],
+    "reflectie": "Tijdens deze taak heb ik geleerd hoe belangrijk het is om rekening te houden met kleurcontrast en leesbaarheid bij het ontwikkelen van een gebruikersinterface. Ik heb geleerd om bestaande CSS-styling te analyseren en deze uit te breiden met dynamische kleurcalculaties in JavaScript. Ook heb ik ervaren dat een kleine wijziging, zoals het toevoegen van templatekleuren, invloed kan hebben op bestaande functionaliteiten zoals de statusweergave van nodes. Door dit stap voor stap te testen en te verbeteren, heb ik mijn kennis van Vue.js, CSS en componentstyling verder ontwikkeld.",
+    "browsers": ["Firefox"],
+    "technische_keuzes": [
+      "Ik had er eerst aan gedacht om de borderkleur niet aan te passen, maar uiteindelijk vond ik het toch noodzakelijk om dit te doen vanwege de leesbaarheid. Ik heb ook gekeken naar mogelijke libraries die hiervoor gebruikt kunnen worden, zoals TinyColor2. Uiteindelijk vond ik een extra dependency niet nodig. Mijn belangrijkste doel was namelijk om ervoor te zorgen dat de borders voldoende contrast hebben met de achtergrondkleur. Of dit wordt bereikt met zwart bij lichte kleuren of wit bij donkere kleuren, maakt voor de functionaliteit niet uit. Het belangrijkste is dat de borders duidelijk zichtbaar blijven."
+    ],
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/477",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr-468.png",
+        "onderschrift": "Nodes met verschillende templatekleuren en automatisch aangepaste rand- en tekstkleuren."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr-468_2.png",
+        "onderschrift": "Je kan een kleur kiezen met behulp van de colorpicker."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr-node-tabel.png",
+        "onderschrift": "Hierbij een foto van de Node tabel in Adminer, waarin je kunt zien dat er een color kolom is toegevoegd."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pytest_node_templates.png",
+        "onderschrift": "Hierbij de resultaat van alle node_template pytests."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pytest_nodes.png",
+        "onderschrift": "Hierbij de resultaat van alle node pytests."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/node_template_color_tests.png",
+        "onderschrift": "Hierbij een foto van de node_template_color_tests, waarin je kunt zien dat er tests zijn toegevoegd voor de color functionaliteit."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/node_color_tests.png",
+        "onderschrift": "Hierbij een foto van de node_color_tests, waarin je kunt zien dat er tests zijn toegevoegd voor de color functionaliteit."
+      }
+    ]
+  },
+
+  {
+    "id": "pr-354",
+    "nummer": 354,
+    "titel": "Gitea PR Checks Workflow",
+    "fase": 2,
+    "beroepstaken": ["F-1", "D-2"],
+    "beschrijving": "Ik heb een Workflow toegevoegd die bij een pull request eerst het project bouwt en daarna de pytests uitvoert.",
+    "korte_beschrijving": "Automatische workflow toegevoegd voor het bouwen van het project en uitvoeren van pytest bij pull requests.",
+    "bijdrage": "Ik heb een Gitea Workflow toegevoegd die automatisch wordt gestart bij Pull Requests naar main, Dev of Test. De workflow controleert het vereiste label, bouwt de Docker-images van de backend en frontend, voert de backendtests uit met pytest en ruimt na afloop de tijdelijke Docker-resources en het testbestand .env op.",
+    "gekoppelde_issues": ["#330"],
+    "wijzigingstype": ["Tests"],
+    "onderdelen": ["Gitea"],
+    "toegevoegd_verbeterd": "Een nieuwe workflow toegevoegd in gitea/workflows. Deze workflow voert automatisch controles uit bij Pull Requests, bouwt de Docker-images en voert de backendtests uit.",
+    "migrations": "Een nieuwe workflow toegevoegd in gitea/workflows.",
+    "automated_tests": ["No automated tests needed (explain below)"],
+    "preconditions": [],
+    "testscenario_s": [
+      {
+        "titel": "Controleer de automatische workflow bij een pull request",
+        "stappen": [
+          "Open een pull request naar main, Dev of Test.",
+          "Controleer of de workflow DTime PR Checks automatisch start.",
+          "Controleer of de workflow het label van de pull request controleert.",
+          "Controleer de workflowlogs.",
+          "Controleer of de Docker-images worden gebouwd.",
+          "Controleer de uitvoering van pytest.",
+          "Controleer de cleanup-stap.",
+          "Controleer de eindstatus van de workflow."
+        ],
+        "verwacht_resultaat": "De workflow start automatisch, controleert het vereiste label, bouwt de backend en frontend, voert de backendtests uit en ruimt tijdelijke Docker Compose-resources en het testbestand .env op. De workflow krijgt een succesvolle status als alle vereiste stappen slagen en een mislukte status als een stap mislukt."
+      }
+    ],
+    "verwachte_resultaten": [
+      "De workflow DTime PR Checks start automatisch bij een pull request naar main, Dev of Test.",
+      "De workflow controleert of het vereiste label aanwezig is.",
+      "De code wordt opgehaald en het testbestand .env wordt aangemaakt.",
+      "Zowel de backend als de frontend worden succesvol gebouwd.",
+      "De backendtests worden uitgevoerd met pytest en slagen.",
+      "De tijdelijke Docker Compose-resources worden opgeruimd en het testbestand .env wordt verwijderd.",
+      "De workflow krijgt een succesvolle status als alle vereiste controles, de build en de tests slagen.",
+      "Als een vereiste controle mislukt, krijgt de workflow een mislukte status."
+    ],
+    "acceptatiecriteria": [
+      {
+        "tekst": "Gegeven een pull request naar main, Dev of Test, wanneer deze wordt geopend of bijgewerkt, dan start de workflow automatisch.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Gegeven een pull request, wanneer de workflow start, dan controleert deze het vereiste label.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Gegeven een pull request met het juiste label, wanneer de workflow wordt uitgevoerd, dan worden de Docker-images gebouwd en de backendtests met pytest uitgevoerd.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Gegeven dat de workflow klaar is, wanneer alle stappen slagen, dan krijgt de workflow een succesvolle status.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Gegeven dat een stap mislukt, wanneer de workflow klaar is, dan krijgt de workflow een mislukte status.",
+        "voltooid": true
+      }
+    ],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Andere oplossingen zijn hier niet nodig.",
+    "reflectie": "Tijdens deze opdracht heb ik geleerd hoe Gitea Workflows werken en hoe je CI-processen kunt automatiseren. Ik heb geleerd hoe je een workflow configureert die automatisch wordt gestart bij het openen of bijwerken van een Pull Request. Daarnaast heb ik meer inzicht gekregen in het uitvoeren van builds, het controleren van labels, het draaien van pytest-tests en het opruimen van tijdelijke Docker-resources. Hierdoor begrijp ik beter hoe geautomatiseerde controles bijdragen aan een betrouwbaarder ontwikkelproces en hoe je fouten vroegtijdig kunt signaleren.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/354",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/workflow_1.png",
+        "onderschrift": "Bewijs op Gitea dat mijn workflow werkt en automatisch wordt toegepast."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/workflow_2.png",
+        "onderschrift": "Bewijs op Gitea dat mijn workflow werkt en automatisch wordt toegepast."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/workflow_3.png",
+        "onderschrift": "Bewijs op Gitea dat mijn workflow werkt en automatisch wordt toegepast."
+      }
+    ]
+  },
+  {
+    "id": "pr-406",
+    "nummer": 406,
+    "titel": "Deployment workflow aanpassen",
+    "fase": 2,
+    "beroepstaken": ["F-1", "C-2", "D-1"],
+    "beschrijving": "De deploymentworkflow is aangepast. Hierbij heb ik ervoor gezorgd dat de Alembic-databasemigraties correct worden verwerkt tijdens het deploymentproces.",
+    "korte_beschrijving": "Deployment aangepast en problemen met Alembic-databasemigraties opgelost.",
+    "bijdrage": "Ik heb de deployment aangepast en een probleem met Alembic opgelost. Hierdoor kunnen de databasemigraties correct worden verwerkt tijdens het deploymentproces. Dit is belangrijk om ervoor te zorgen dat de databasestructuur overeenkomt met de huidige versie van de applicatie.",
+    "gekoppelde_issues": ["#155"],
+    "wijzigingstype": ["Bugfix", "Deployment"],
+    "onderdelen": ["Workflow", "Deployment", "Alembic", "Database"],
+    "toegevoegd_verbeterd": "De deploymentworkflow is aangepast zodat Alembic-migraties correct kunnen worden uitgevoerd. Hiermee is de verwerking van databasewijzigingen tijdens deployment verbeterd.",
+    "migrations": "De bestaande Alembic-migraties moesten correct worden verwerkt tijdens deployment. Ik heb de deploymentconfiguratie aangepast zodat de migratiestatus van de database correct kan worden bijgewerkt.",
+    "automated_tests": ["No automated tests needed (explain below)"],
+    "preconditions": ["Niet van toepassing."],
+    "testscenario_s": [],
+    "verwachte_resultaten": [],
+    "acceptatiecriteria": [],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Bij het aanpassen van de deployment heb ik gekeken naar de manier waarop Alembic de databasemigraties beheert. Alembic houdt bij welke migraties al zijn uitgevoerd en welke nog moeten worden toegepast. Tijdens deployment moet dit proces correct verlopen, zodat de databasestructuur aansluit op de huidige versie van de applicatie. Ik heb daarom de deployment aangepast om ervoor te zorgen dat de migraties op de juiste manier worden verwerkt. Hiermee voorkom je dat de applicatie na een deployment problemen krijgt doordat de database niet overeenkomt met de verwachte structuur.",
+    "reflectie": "Tijdens deze taak heb ik meer inzicht gekregen in de samenhang tussen deployment, databasebeheer en Alembic. Ik heb geleerd dat het niet voldoende is om alleen de applicatie te deployen; ook de databasestructuur moet op de juiste manier worden bijgewerkt. Hierdoor begrijp ik beter hoe belangrijk het is om databasemigraties onderdeel te maken van een betrouwbaar deploymentproces.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/406",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/workflow_alembic.png",
+        "onderschrift": "Hier kan je zien dat ik de workflow had veranderd en een controle van de alembic versie deed."
+      }
+    ]
+  },
+  {
+    "id": "pr-375",
+    "nummer": 375,
+    "titel": "Refactor get_by_id_or_404 naar check_id",
+    "fase": 2,
+    "beroepstaken": ["D-1", "D-2"],
+    "beschrijving": "De get_by_id_or_404-methodes in de InterventionService, NodeTemplateService en NodeTypeService zijn vervangen door check_id. Ook de bijbehorende tests zijn aangepast zodat deze de nieuwe methodenaam gebruiken.",
+    "korte_beschrijving": "Backendservices opgeschoond door get_by_id_or_404 te vervangen door check_id en de bijbehorende tests aan te passen.",
+    "bijdrage": "Ik heb de bestaande get_by_id_or_404-methodes in de InterventionService, NodeTemplateService en NodeTypeService aangepast naar check_id. Vervolgens heb ik de bijbehorende tests aangepast zodat deze de nieuwe methode gebruiken. Hiermee heb ik de refactoring consistent doorgevoerd in zowel de services als de tests.",
+    "gekoppelde_issues": ["#372"],
+    "wijzigingstype": ["Refactor"],
+    "onderdelen": [
+      "Backend",
+      "Services",
+      "InterventionService",
+      "NodeTemplateService",
+      "NodeTypeService"
+    ],
+    "toegevoegd_verbeterd": "De methode get_by_id_or_404 is in drie services vervangen door check_id. Ook de bestaande tests zijn bijgewerkt om gebruik te maken van de nieuwe methode.",
+    "migrations": "Geen databasemigraties nodig. De wijzigingen hebben betrekking op de backendservices en de bijbehorende tests.",
+    "automated_tests": [
+      "Tests toegevoegd of aangepast voor deze wijziging.",
+      "Backendtests uitgevoerd met pytest."
+    ],
+    "preconditions": [],
+    "testscenario_s": [
+      {
+        "titel": "Controleer de aangepaste servicemethodes",
+        "stappen": [
+          "Voer de backendtests uit met pytest.",
+          "Controleer of de tests van de InterventionService slagen.",
+          "Controleer of de tests van de NodeTemplateService slagen.",
+          "Controleer of de tests van de NodeTypeService slagen."
+        ],
+        "verwacht_resultaat": "Alle backendtests worden succesvol uitgevoerd en de aangepaste services functioneren zoals verwacht."
+      }
+    ],
+    "verwachte_resultaten": [
+      "De drie services gebruiken de aangepaste check_id-methode.",
+      "De bijbehorende tests gebruiken de nieuwe methodenaam.",
+      "De backendtests worden succesvol uitgevoerd."
+    ],
+    "acceptatiecriteria": [],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Ik heb ervoor gekozen om de bestaande get_by_id_or_404-methodes te vervangen door check_id in de InterventionService, NodeTemplateService en NodeTypeService. Hierbij heb ik ook de tests aangepast, zodat deze aansluiten op de gewijzigde servicemethodes. De wijziging is doorgevoerd als refactoring, waarbij de bestaande functionaliteit behouden moest blijven. Ik heb vervolgens de backendtests uitgevoerd om te controleren of de wijzigingen geen bestaande functionaliteit hebben verstoord.",
+    "reflectie": "Tijdens deze opdracht heb ik geleerd hoe belangrijk het is om refactoring consequent door te voeren. Het aanpassen van een methode beperkt zich namelijk niet alleen tot de implementatie, maar heeft ook gevolgen voor de plaatsen waar deze methode wordt aangeroepen, waaronder de tests. Ik heb hierdoor meer inzicht gekregen in de samenhang tussen backendservices en geautomatiseerde tests. Ook heb ik ervaren hoe belangrijk het is om na een refactoring de tests uit te voeren om te controleren of bestaande functionaliteit behouden blijft.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/375",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr_375_1.png",
+        "onderschrift": "Hier kan je zien dat ik veranderingen heb gemaakt aan de pytests."
+      }
+    ]
+  },
+  {
+    "id": "pr-239",
+    "nummer": 239,
+    "titel": "Refactor Netmap-structuur met NodeTypes en NodeTemplates",
+    "fase": 2,
+    "beroepstaken": ["D-1", "D-2", "C-1", "C-2"],
+    "type": ["Refactor", "Tests"],
+    "beschrijving": "De structuur van de Netmaps is verbeterd door het introduceren van NodeTypes en NodeTemplates. Iedere Intervention maakt gebruik van NodeTypes en NodeTemplates. Wanneer een gebruiker een node wil toevoegen aan een mindmap, selecteert de gebruiker eerst een NodeType. Vervolgens worden de bijbehorende NodeTemplates getoond. De gebruiker kan een NodeTemplate naar de mindmap slepen, waarna automatisch een Node wordt aangemaakt. Na het plaatsen verschijnt een popup waarmee de gebruiker de naam en notitie van de node kan aanpassen.",
+    "korte_beschrijving": "Verbetering van de Netmap-structuur door NodeTypes en NodeTemplates te introduceren als basis voor het toevoegen van nodes aan een mindmap.",
+    "bijdrage": "Ik heb de bestaande structuur van de Netmaps aangepast en uitgebreid met NodeTypes en NodeTemplates. Hiervoor heb ik wijzigingen aangebracht in de database en de bestaande structuur van Nodes, Edges en Interventions gedeeltelijk aangepast. Daarnaast heb ik de functionaliteit geïmplementeerd waarmee gebruikers een NodeType kunnen selecteren, bijbehorende NodeTemplates kunnen bekijken en deze naar de mindmap kunnen slepen om een nieuwe Node aan te maken. Na het aanmaken kan de gebruiker de naam en notitie van de node aanpassen via een popup.",
+    "gekoppelde_issues": ["#212", "#139"],
+    "onderdelen": [
+      "Netmaps",
+      "Mindmap",
+      "Matrix",
+      "Backend",
+      "Frontend",
+      "Database",
+      "NodeTypes",
+      "NodeTemplates",
+      "Nodes",
+      "Edges",
+      "Interventions"
+    ],
+    "migraties": {
+      "uitgevoerd": true,
+      "beschrijving": "NodeType en NodeTemplate zijn als nieuwe onderdelen aan de database toegevoegd. Daarnaast zijn de bestaande database-entiteiten Nodes, Edges en Interventions gedeeltelijk aangepast om de nieuwe structuur te ondersteunen."
+    },
+    "automated_tests": {
+      "uitgevoerd": true,
+      "framework": "pytest",
+      "resultaat": "Alle backendtests zijn geslaagd.",
+      "tests_toegevoegd_of_aangepast": true,
+      "beschrijving": "Bestaande en nieuwe backendtests zijn uitgevoerd om te controleren of de gewijzigde Netmap-structuur en de verwerking van NodeTypes en NodeTemplates correct functioneren."
+    },
+    "testscenario's": [
+      {
+        "naam": "NodeTypes en NodeTemplates beheren",
+        "stappen": [
+          "Inloggen als superuser.",
+          "Een NodeType aanmaken.",
+          "Bij het NodeType een of meerdere NodeTemplates aanmaken."
+        ],
+        "verwacht_resultaat": "Alleen superusers kunnen NodeTypes en NodeTemplates aanmaken."
+      },
+      {
+        "naam": "Interventions bekijken",
+        "stappen": [
+          "Inloggen als normale gebruiker of superuser.",
+          "Navigeren naar de Interventions-pagina.",
+          "Een group selecteren waarin de gebruiker participant is.",
+          "De beschikbare interventions bekijken."
+        ],
+        "verwacht_resultaat": "De interventions van de geselecteerde group worden weergegeven."
+      },
+      {
+        "naam": "Matrix en Mindmap presenteren",
+        "stappen": [
+          "Een intervention selecteren.",
+          "Kiezen tussen de Matrix- en Mindmapweergave."
+        ],
+        "verwacht_resultaat": "De Matrix toont de beschikbare data. De Mindmap toont de netmap als mindmap."
+      },
+      {
+        "naam": "Node aanmaken vanuit NodeTemplate",
+        "stappen": [
+          "De Mindmap openen.",
+          "Een NodeType selecteren via de dropdown.",
+          "De bijbehorende NodeTemplates bekijken.",
+          "Een NodeTemplate naar de mindmap slepen.",
+          "De popup voor het aanpassen van de node bekijken."
+        ],
+        "verwacht_resultaat": "Een nieuwe Node wordt aangemaakt op basis van de geselecteerde NodeTemplate. De gebruiker kan vervolgens de naam en notitie aanpassen."
+      }
+    ],
+    "testresultaten": {
+      "backend": "Alle pytest-tests zijn geslaagd.",
+      "frontend": "De functionaliteit is handmatig getest aan de hand van de beschreven scenario's.",
+      "browser": "Firefox"
+    },
+    "acceptatiecriteria": [],
+    "technische_keuzes": "Er is gekozen voor een structuur waarbij NodeTypes en NodeTemplates worden gebruikt om nodes op een gestandaardiseerde manier aan te maken. Hierdoor hoeft een gebruiker niet iedere node volledig zelf samen te stellen, maar kan deze gebruikmaken van vooraf gedefinieerde templates. De NodeType bepaalt welke NodeTemplates beschikbaar zijn. De database is hierop aangepast zodat deze nieuwe structuur en de bijbehorende relaties ondersteund worden. Voor het toevoegen van nodes is gekozen voor drag-and-drop, waarbij Vue Flow wordt gebruikt voor de mindmapfunctionaliteit. Tijdens de ontwikkeling heb ik ook gekeken naar de bestaande mogelijkheden van Vue Flow, waaronder de functionaliteiten voor het aanpassen van nodes en de bijbehorende stylingmogelijkheden. Voor de eerste implementatie heb ik de gegevensverwerking met tekstuele gegevens uitgewerkt, zodat ik kon controleren of alle benodigde gegevens correct werden meegegeven en verwerkt.",
+    "reflectie": "Tijdens deze implementatie heb ik geleerd hoe belangrijk een consistente datastructuur is voor de samenwerking tussen de backend, database en frontend. Door NodeTypes en NodeTemplates te introduceren, is de manier waarop nodes worden aangemaakt veranderd. Hierbij moest ik rekening houden met de bestaande structuur van Nodes, Edges en Interventions. Ook heb ik geleerd om bestaande frameworkmogelijkheden te onderzoeken voordat ik functionaliteit zelf implementeer. Zo heb ik gekeken naar de mogelijkheden van Vue Flow voor het aanpassen en stylen van nodes. De frontend kon op dat moment nog verder worden verbeterd. Daarom heb ik vastgesteld dat hier aanvullende werkzaamheden voor nodig waren.",
+    "browser": ["Firefox"],
+    "alternatieve_oplossingen": "De frontend kon verder worden uitgewerkt met behulp van de bestaande functionaliteiten en stylingmogelijkheden van Vue Flow. Dit wordt verder onderzocht en uitgewerkt in een afzonderlijke verbetering. Voor de huidige implementatie is gekozen om de gegevens eerst tekstueel uit te werken, zodat gecontroleerd kon worden of de benodigde gegevens correct werden doorgegeven en verwerkt.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/239",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr_239_1.png",
+        "onderschrift": "Hierbij een foto waarbij je mijn bijdrage ziet in deze pr. Je kan bijvoorbeeld de alembic versies zien die aanwijzen dat ik de databasemigratie heb veranderd."
+      }
+    ]
+  },
+  {
+    "id": "pr-423",
+    "nummer": 423,
+    "titel": "NodeTypes en NodeTemplates cachen met Pinia-store",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "D-1", "D-2", "G-c"],
+    "beschrijving": "Bij het filteren van NodeTemplates op basis van een geselecteerde NodeType werden telkens opnieuw GET-verzoeken naar de backend uitgevoerd. Dit zorgde voor onnodig netwerkverkeer. Om dit te verbeteren is een centrale Pinia-store ontwikkeld waarin alle NodeTypes en NodeTemplates worden opgehaald en gecachet. Hierdoor kan het filteren lokaal plaatsvinden. Daarnaast is een refreshknop toegevoegd waarmee de gegevens opnieuw kunnen worden opgehaald.",
+    "korte_beschrijving": "Een Pinia-store toegevoegd voor het centraal ophalen en cachen van NodeTypes en NodeTemplates, zodat filteren geen onnodige API-verzoeken meer veroorzaakt.",
+    "bijdrage": "Binnen het team hebben we gewerkt aan het verbeteren van de prestaties en het gegevensbeheer van de NodeTemplateBrowser. Mijn bijdrage was het ontwikkelen van de NodeTemplateStore met Pinia. Hiermee heb ik ervoor gezorgd dat NodeTypes en NodeTemplates centraal worden opgehaald en opgeslagen. Daarnaast heb ik het lokale filteren en de refreshfunctionaliteit geïmplementeerd. De functionaliteit is vervolgens handmatig gecontroleerd aan de hand van verschillende testscenario's.",
+    "gekoppelde_issues": ["#422"],
+    "wijzigingstype": ["Bugfix", "Performance"],
+    "onderdelen": [
+      "Netmap",
+      "Mindmap",
+      "NodeTemplateBrowser",
+      "Pinia",
+      "NodeTemplateStore"
+    ],
+    "toegevoegd_verbeterd": "Een centrale Pinia-store toegevoegd die NodeTypes en NodeTemplates ophaalt en opslaat. Hierdoor worden de gegevens niet bij iedere wijziging van het geselecteerde NodeType opnieuw opgevraagd. Het filteren gebeurt lokaal op basis van de gecachte gegevens. Ook is een refreshknop toegevoegd waarmee de bestaande cache wordt vervangen door de nieuwste gegevens.",
+    "migrations": "Geen databasemigraties nodig. De wijzigingen hebben uitsluitend betrekking op het beheer van frontendgegevens met Pinia.",
+    "automated_tests": ["No automated tests needed (explain below)"],
+    "preconditions": [
+      "De gebruiker moet ingelogd zijn.",
+      "De gebruiker moet een stabiele internetverbinding hebben.",
+      "Er moet minimaal één intervention aanwezig zijn.",
+      "Er moeten meerdere NodeTypes aanwezig zijn.",
+      "Er moeten meerdere NodeTemplates aanwezig zijn.",
+      "De gebruiker moet de inspect-mode hebben ingeschakeld om de netwerkverzoeken te kunnen volgen."
+    ],
+    "testscenario_s": [
+      {
+        "titel": "NodeTemplates filteren zonder nieuwe API-verzoeken",
+        "stappen": [
+          "Navigeer naar de interventionspagina.",
+          "Selecteer en open een intervention.",
+          "Open de NodeTemplateBrowser via de plusknop.",
+          "Open de NodeType-dropdown en selecteer een NodeType.",
+          "Herhaal dit met meerdere NodeTypes.",
+          "Controleer de netwerkverzoeken in de inspect-mode."
+        ],
+        "verwacht_resultaat": "De NodeTypes en NodeTemplates worden bij het openen van de NodeTemplateBrowser opgehaald. Bij het selecteren van andere NodeTypes worden de NodeTemplates lokaal gefilterd en verschijnen er geen nieuwe GET-verzoeken."
+      },
+      {
+        "titel": "NodeTypes en NodeTemplates vernieuwen",
+        "stappen": [
+          "Open de NodeTemplateBrowser.",
+          "Klik op de refreshknop.",
+          "Controleer de netwerkverzoeken in de inspect-mode.",
+          "Selecteer opnieuw verschillende NodeTypes via de dropdown."
+        ],
+        "verwacht_resultaat": "Na het klikken op de refreshknop worden de NodeTypes en NodeTemplates opnieuw opgehaald. De bestaande gecachte gegevens worden vervangen door de nieuwste gegevens. Vervolgens kunnen de NodeTemplates opnieuw lokaal worden gefilterd."
+      }
+    ],
+    "verwachte_resultaten": [
+      "NodeTypes worden opgehaald wanneer de NodeTemplateBrowser wordt geopend.",
+      "NodeTemplates worden opgehaald wanneer de NodeTemplateBrowser wordt geopend.",
+      "De opgehaalde gegevens worden centraal opgeslagen in de Pinia-store.",
+      "Het selecteren van een andere NodeType veroorzaakt geen nieuwe GET-verzoeken.",
+      "De NodeTemplates worden correct lokaal gefilterd op basis van de geselecteerde NodeType.",
+      "Na het klikken op de refreshknop worden NodeTypes en NodeTemplates opnieuw opgehaald.",
+      "De vernieuwde gegevens kunnen opnieuw correct worden gefilterd en weergegeven."
+    ],
+    "acceptatiecriteria": [
+      {
+        "tekst": "Als gebruiker wil ik dat bij het openen van de NodeTemplateBrowser alle NodeTypes automatisch worden opgehaald, zodat ik direct de beschikbare elementtypes kan bekijken.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat bij het openen van de NodeTemplateBrowser alle NodeTemplates automatisch worden opgehaald, zodat ik direct de beschikbare templates kan bekijken.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat de opgehaalde NodeTypes en NodeTemplates worden opgeslagen in de Pinia-store, zodat verschillende componenten dezelfde gegevens kunnen gebruiken.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat de gegevens worden gecachet, zodat onnodige API-verzoeken worden voorkomen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik NodeTemplates kunnen filteren op basis van de geselecteerde NodeType, zodat ik alleen relevante templates zie.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat het filteren lokaal gebeurt op basis van de reeds opgehaalde gegevens, zodat er geen nieuwe API-verzoeken nodig zijn.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik templates kunnen zoeken op basis van hun naam, zodat ik snel een specifieke template kan vinden.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik via de refreshknop alle NodeTypes en NodeTemplates opnieuw kunnen ophalen, zodat ik altijd over actuele gegevens beschik.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat bestaande gecachte NodeTemplates bij het vernieuwen worden verwijderd en vervangen door de nieuwste gegevens, zodat verouderde gegevens niet worden gebruikt.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik een duidelijke foutmelding ontvangen wanneer het ophalen van gegevens mislukt, zodat ik weet dat er iets mis is gegaan.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat NodeTemplates na het vernieuwen nog steeds correct kunnen worden gefilterd en weergegeven, zodat de functionaliteit behouden blijft.",
+        "voltooid": true
+      }
+    ],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Er is gekozen voor Pinia omdat dit al binnen het project wordt gebruikt voor het beheren van frontendgegevens. In plaats van de NodeTypes en NodeTemplates telkens opnieuw vanuit de componenten op te halen, is een aparte NodeTemplateStore gemaakt. Deze store beheert het ophalen, opslaan en vernieuwen van de gegevens. Hierdoor kunnen componenten dezelfde gegevens gebruiken en hoeft het filteren niet telkens een verzoek naar de backend uit te voeren. Een andere dependency was hiervoor niet nodig, omdat Pinia de benodigde functionaliteit al biedt. De refreshknop zorgt ervoor dat de cache opnieuw gevuld kan worden wanneer de beschikbare NodeTypes of NodeTemplates veranderen.",
+    "reflectie": "Tijdens deze opdracht heb ik geleerd hoe belangrijk centraal gegevensbeheer en caching zijn binnen een frontendapplicatie. Ik heb meer ervaring opgedaan met Pinia en geleerd hoe gegevens lokaal kunnen worden opgeslagen en gefilterd om onnodige API-verzoeken te voorkomen. Ook heb ik meer inzicht gekregen in het beheren van laadstatussen, foutmeldingen en het vernieuwen van gecachte gegevens. Een belangrijk leerpunt is dat ik vooraf beter moet nadenken over de datastructuur en de werking van de cache. Hierdoor kan ik een oplossing vanaf het begin overzichtelijker opzetten en onnodige aanpassingen achteraf voorkomen.",
+    "alternatieve_oplossingen": "Er is niet gekozen voor een extra dependency, omdat Pinia al binnen het project werd gebruikt en voldoende mogelijkheden bood om de gegevens centraal te beheren en te cachen.",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/423",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/cache_1.png",
+        "onderschrift": "Hier kan je een voorbeeld zien van de caching waarbij er geen GET calls meer worden gemaakt"
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/cache_2.png",
+        "onderschrift": "Hier kan je zien dat er geen GET calls worden gemaakt"
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/before.png",
+        "onderschrift": "Hier is een foto van de before. Teveel GET calls die worden gemaakt bij alleen het filteren van NodeTypes"
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/after.png",
+        "onderschrift": "Hier is een foto van de after. Veel minder GET calls"
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/cache_3.png",
+        "onderschrift": "Hier kan je zien dat de tests zijn gelukt en dat ik de schemas heb aangepast"
+      }
+    ]
+  },
+  {
+    "id": "pr-507",
+    "nummer": 507,
+    "titel": "Stakeholdergegevens beheren via het zijpaneel en nodevormen previewen",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "D-1", "D-2", "G-c", "G-f"],
+    "beschrijving": "De functionaliteit voor het beheren van stakeholdergegevens binnen de Netmap is uitgebreid. Gebruikers kunnen de specificatie en beoordeling van stakeholders invullen tijdens het aanmaken van een node en deze gegevens later aanpassen via het zijpaneel of de NodeEditPopup. Daarnaast is een preview toegevoegd waarmee gebruikers direct kunnen zien hoe een node eruitziet wanneer de shape wordt gewijzigd.",
+    "korte_beschrijving": "Stakeholdergegevens kunnen worden ingevuld en aangepast via het zijpaneel en de NodeEditPopup. Daarnaast is een preview toegevoegd voor het wijzigen van nodevormen.",
+    "bijdrage": "Binnen het team hebben we gewerkt aan het uitbreiden van de functionaliteit voor het beheren en aanpassen van nodes binnen de Mindmap. Mijn bijdrage bestond uit het aanpassen en uitbreiden van verschillende Vue-componenten, waaronder het zijpaneel, de NodeCreatePopup en de NodeEditPopup. Ik heb ervoor gezorgd dat stakeholdergegevens tijdens het aanmaken en bewerken van een stakeholder kunnen worden ingevuld en opgeslagen. Daarnaast heb ik de functionaliteit voor het previewen van nodevormen toegevoegd, zodat gebruikers direct het resultaat van hun wijzigingen kunnen bekijken. Ook heb ik tests toegevoegd en bestaande tests aangepast om de werking van de functionaliteit te controleren. Tijdens het voorbereiden van de Pull Request heb ik mijn Git-geschiedenis opgeschoond door zeven commits samen te voegen tot één commit met behulp van Git squash.",
+    "gekoppelde_issues": ["#345", "#497", "#437"],
+    "wijzigingstype": ["Feature", "Bugfix", "Tests"],
+    "onderdelen": [
+      "Netmap",
+      "Mindmap",
+      "NodePropertiesPanel",
+      "NodeCreatePopup",
+      "NodeEditPopup",
+      "Vue"
+    ],
+    "toegevoegd_verbeterd": "Stakeholder-specificatie en beoordeling kunnen via het zijpaneel worden bekeken, ingevuld en aangepast. Bij het aanmaken van een stakeholder kan de gebruiker direct de bijbehorende gegevens invullen. Ook kunnen bestaande stakeholdergegevens via de NodeEditPopup worden aangepast. De functionaliteit is specifiek beschikbaar voor Stakeholder-nodes. Daarnaast is een preview toegevoegd die direct laat zien hoe een node eruitziet wanneer een andere shape wordt geselecteerd.",
+    "migrations": "Geen databasemigraties nodig. Er zijn geen wijzigingen aangebracht aan de database of environment-configuratie.",
+    "automated_tests": [
+      "Backend tests pass (pytest in backend/)",
+      "Tests added or updated"
+    ],
+    "preconditions": [
+      "De gebruiker moet ingelogd zijn.",
+      "De gebruiker moet een stabiele internetverbinding hebben.",
+      "Er moet minimaal één intervention aanwezig zijn.",
+      "De backend moet draaien.",
+      "Er moeten een of meerdere stakeholder-nodes aanwezig zijn."
+    ],
+    "testscenario_s": [
+      {
+        "titel": "Stakeholdergegevens invullen tijdens het aanmaken",
+        "stappen": [
+          "Navigeer naar de interventionspagina en open een intervention.",
+          "Voeg een Stakeholder-node toe aan de MindmapCanvas.",
+          "Klik in de popup op Stakeholdergegevens invullen.",
+          "Vul de specificatie en beoordeling in via het zijpaneel.",
+          "Klik op opslaan."
+        ],
+        "verwacht_resultaat": "De stakeholder wordt weergegeven op de MindmapCanvas met de ingevulde gegevens. Het is ook mogelijk om de specificatie en beoordeling leeg te laten."
+      },
+      {
+        "titel": "Stakeholdergegevens aanpassen via het zijpaneel",
+        "stappen": [
+          "Selecteer een Stakeholder op de MindmapCanvas.",
+          "Open het zijpaneel.",
+          "Pas de specificatie en beoordeling aan.",
+          "Klik op opslaan."
+        ],
+        "verwacht_resultaat": "De aangepaste specificatie en beoordeling worden opgeslagen. De velden kunnen ook leeg worden gelaten."
+      },
+      {
+        "titel": "Stakeholdergegevens aanpassen via de NodeEditPopup",
+        "stappen": [
+          "Selecteer een Stakeholder op de MindmapCanvas.",
+          "Open de popup.",
+          "Klik op Stakeholdergegevens bewerken.",
+          "Pas de gegevens aan via het zijpaneel.",
+          "Klik op opslaan."
+        ],
+        "verwacht_resultaat": "De gewijzigde specificatie en beoordeling worden opgeslagen en weergegeven. De gegevens kunnen ook leeg worden gelaten."
+      },
+      {
+        "titel": "Specificatie en beoordeling zijn alleen beschikbaar voor Stakeholders",
+        "stappen": [
+          "Selecteer een node die geen Stakeholder is.",
+          "Controleer het zijpaneel."
+        ],
+        "verwacht_resultaat": "De specificatie- en beoordelingstemplate wordt niet weergegeven bij nodes die geen Stakeholder zijn."
+      },
+      {
+        "titel": "Preview van nodevormen",
+        "stappen": [
+          "Selecteer een node.",
+          "Wijzig de shape van de node.",
+          "Bekijk de preview."
+        ],
+        "verwacht_resultaat": "De gekozen nodevorm is direct zichtbaar in de preview wanneer de shape wordt gewijzigd."
+      }
+    ],
+    "verwachte_resultaten": [
+      "Stakeholdergegevens kunnen tijdens het aanmaken van een stakeholder worden ingevuld.",
+      "Stakeholdergegevens kunnen via het zijpaneel worden aangepast.",
+      "Stakeholdergegevens kunnen via de NodeEditPopup worden aangepast.",
+      "Specificatie en beoordeling kunnen optioneel leeg blijven.",
+      "De specificatie- en beoordelingstemplate wordt alleen weergegeven voor Stakeholder-nodes.",
+      "De preview van een nodevorm wordt direct bijgewerkt wanneer een andere shape wordt gekozen.",
+      "De backendtests slagen.",
+      "De toegevoegde en aangepaste tests controleren de werking van de nieuwe functionaliteit."
+    ],
+    "acceptatiecriteria": [
+      {
+        "tekst": "Als gebruiker wil ik de specificatie en beoordeling van een node kunnen bekijken en aanpassen via het zijpaneel, zodat ik informatie over een node eenvoudig kan beheren.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik stakeholdergegevens kunnen invullen wanneer ik een node aanmaak, zodat ik direct relevante informatie over stakeholders kan vastleggen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik stakeholdergegevens van een bestaande node kunnen aanpassen via de NodeEditPopup, zodat ik stakeholderinformatie kan bijwerken wanneer deze verandert.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik verschillende nodevormen kunnen bekijken via een preview, zodat ik een passende vorm voor mijn node kan kiezen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als ontwikkelaar wil ik tests hebben voor de functionaliteit van nodes, zodat ik kan controleren of de implementatie correct werkt en bestaande functionaliteit behouden blijft.",
+        "voltooid": false
+      }
+    ],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "De functionaliteit is toegevoegd aan de bestaande Vue-componenten, zodat de nieuwe mogelijkheden aansluiten op de huidige structuur van de Mindmap. Ik heb ervoor gekozen de stakeholdergegevens te beheren via het bestaande zijpaneel en de NodeCreatePopup en NodeEditPopup, zodat gebruikers op verschillende momenten dezelfde functionaliteit kunnen gebruiken. De specificatie- en beoordelingstemplate wordt alleen weergegeven bij Stakeholder-nodes, zodat deze functionaliteit niet onnodig beschikbaar is voor andere node-types. Voor de nodevormen is een preview toegevoegd zodat gebruikers direct visuele feedback krijgen bij het aanpassen van een shape. Daarnaast heb ik ervoor gekozen de Git-geschiedenis vóór het aanmaken van de Pull Request op te schonen door zeven commits te squashen. Hierdoor is de uiteindelijke commitgeschiedenis overzichtelijker.",
+    "reflectie": "Tijdens deze branch heb ik geleerd om bestaande frontendfunctionaliteit binnen een grotere applicatie uit te breiden en verschillende componenten met elkaar te laten samenwerken. Ik heb meer ervaring opgedaan met het aanpassen van Vue-componenten, het hergebruiken van componenten en het verwerken van gegevens tijdens het aanmaken en bewerken van nodes. Daarnaast heb ik geleerd om bugs systematisch op te lossen en tests te schrijven om de werking van mijn code te controleren. Ook heb ik meer inzicht gekregen in het belang van een overzichtelijke Git-geschiedenis. Omdat ik aanvankelijk zeven afzonderlijke commits had gemaakt, heb ik deze uiteindelijk samengevoegd met Git squash. Hierdoor heb ik geleerd hoe ik mijn branch beter kan voorbereiden voordat ik deze naar de repository push en een Pull Request aanmaak. In toekomstige projecten wil ik vooraf beter nadenken over de structuur van mijn componenten, mijn implementatie en mijn commits, zodat ik efficiënter en overzichtelijker kan werken.",
+    "alternatieve_oplossingen": "Ik heb overwogen om de functionaliteit op te splitsen over meerdere nieuwe componenten. Omdat de functionaliteit specifiek betrekking heeft op Stakeholder-nodes, heb ik ervoor gekozen deze aan de bestaande componenten toe te voegen. Hierdoor kon ik bestaande functionaliteit hergebruiken en bleef de implementatie aansluiten op de huidige structuur van de applicatie. Voor mijn Git-geschiedenis heb ik aanvankelijk meerdere commits gebruikt om wijzigingen gemakkelijker te kunnen terugdraaien. Uiteindelijk heb ik deze zeven commits gesquasht tot één commit om de geschiedenis overzichtelijker te maken.",
+    "git_commands": [
+      "git status",
+      "git log --oneline",
+      "git branch backup/345-before-squash",
+      "git rebase -i origin/Dev",
+      "git status",
+      "git log --oneline origin/Dev..HEAD",
+      "git push -u origin 345/damaggio_zijpaneel"
+    ],
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr_507_1.png",
+        "onderschrift": "Hier is duidelijk te zien dat ik reflecteer over wat ik heb geleerd met versiebeheer."
+      }
+    ],
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/507"
+  },
+  {
+    "id": "review-318",
+    "nummer": 318,
+    "titel": "Code review van refactor naar AuthorizedDB en service-based autorisatie",
+    "fase": 2,
+    "beroepstaken": ["G-a", "G-c", "D-2", "G-f"],
+    "type": ["Code Review", "Refactor"],
+    "onderdelen": [
+      "Groups",
+      "Users",
+      "Roles",
+      "Permissions",
+      "Admin",
+      "Interventions",
+      "AuthorizedDB",
+      "Services",
+      "Backend"
+    ],
+    "beschrijving": "Deze Pull Request bevat een refactor waarbij routers gebruikmaken van AuthorizedDB in plaats van rechtstreeks een database Session te ontvangen. Autorisatie en scoping worden binnen de services uitgevoerd op basis van de gebruiker en diens organisatie. Daarnaast is AuthorizedDB vereenvoudigd en zijn verschillende autorisatieproblemen opgelost, waaronder het verwijderen van gebruikers buiten de eigen organisatie en het aanpassen of verwijderen van groepen en interventies zonder de juiste rechten.",
+    "korte_beschrijving": "Code review uitgevoerd op een refactor van de backend waarbij database-access, autorisatie en scoping naar services zijn verplaatst.",
+    "bijdrage": "Ik heb de Pull Request van een collega gereviewd. Tijdens de review heb ik de wijzigingen in de backend bekeken, waarbij onder andere de nieuwe structuur van AuthorizedDB, de verplaatsing van autorisatie en scoping naar services en de aangepaste toegangsrechten zijn beoordeeld. Hierbij heb ik kritisch gekeken naar de technische implementatie, de gevolgen voor bestaande functionaliteiten en de manier waarop de beveiliging en autorisatie binnen de applicatie worden afgehandeld.",
+    "review_onderdelen": [
+      "De overgang van directe database Sessions naar AuthorizedDB binnen de routers.",
+      "De verplaatsing van autorisatie en scoping naar de services.",
+      "Het gebruik van self.user en self.user.organization_id binnen de services.",
+      "De vereenvoudiging van AuthorizedDB door het gebruik van ServiceProperty.",
+      "De toegangscontrole bij het verwijderen van gebruikers.",
+      "De toegangscontrole bij het verwijderen van groepen.",
+      "De toegangscontrole bij het bewerken en verwijderen van interventies.",
+      "De wijzigingen aan de backendtests."
+    ],
+    "review_resultaat": "Tijdens de code review heb ik de implementatie beoordeeld op technische kwaliteit, consistentie, beveiliging en de gevolgen van de refactor voor bestaande functionaliteiten.",
+    "technische_keuzes": "De PR bevat verschillende overwogen architectuurkeuzes. Wrapper-methodes binnen AuthorizedDB zijn niet gekozen omdat deze de klasse groter zouden maken en checks dubbel zouden uitvoeren. De eerdere __getattr__-accesslaag is vervangen door een getypte ServiceProperty. Ook zijn aparte access classes per domein overwogen, maar deze zouden voornamelijk code verplaatsen zonder de services daadwerkelijk te verbeteren. Tijdens de review heb ik deze keuzes en de gevolgen voor de architectuur beoordeeld.",
+    "reflectie": "Door deze code review heb ik meer inzicht gekregen in het belang van een duidelijke scheiding tussen routers, services, database-access en autorisatie. Ik heb geleerd om bij het reviewen niet alleen naar de functionaliteit van individuele wijzigingen te kijken, maar ook naar de architectuur, beveiliging, onderhoudbaarheid en mogelijke gevolgen voor andere onderdelen van de applicatie. Daarnaast heb ik mijn vermogen om code van anderen kritisch en methodisch te beoordelen verder ontwikkeld. In toekomstige code reviews wil ik nog systematischer controleren hoe wijzigingen invloed hebben op bestaande functionaliteiten, autorisatie en testbaarheid.",
+    "gekoppelde_prs": [],
+    "status": "Reviewed",
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/318",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr_318_1.png",
+        "onderschrift": "Hierbij een foto waarbij ik code heb bekritiseerd"
+      }
+    ]
+  },
+  {
+    "id": "pr-445",
+    "nummer": 445,
+    "titel": "NodeTemplates beheren en NetmapToolbar toevoegen",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "C-2", "D-1", "D-2", "G-c", "G-f"],
+    "beschrijving": "De functionaliteit voor het beheren van NodeTemplates is uitgebreid. Gebruikers kunnen NodeTemplates aanmaken voor een volledige organisatie of voor een specifieke Netmap/intervention. Daarnaast is een NetmapToolbar toegevoegd waarmee gebruikers nodes kunnen kopiëren en plakken en de weergave van de Netmap kunnen aanpassen met zoomfuncties.",
+    "korte_beschrijving": "NodeTemplates kunnen worden aangemaakt, bewerkt en verwijderd. Daarnaast is een toolbar toegevoegd aan de Netmap met copy-, paste- en zoomfunctionaliteit.",
+    "bijdrage": "Binnen het team hebben we gewerkt aan het uitbreiden van de functionaliteit van de Netmap en het beheren van NodeTemplates. Mijn bijdrage bestond uit het implementeren van de functionaliteit waarmee NodeTemplates kunnen worden aangemaakt, bewerkt en verwijderd. Hierbij heb ik onderscheid gemaakt tussen globale NodeTemplates voor een organisatie en NodeTemplates die specifiek aan een intervention gekoppeld zijn. Daarnaast heb ik de NetmapToolbar toegevoegd met functionaliteiten voor copy, paste, zoom in, zoom out en fit view. Ook heb ik wijzigingen gemaakt aan de NodeTemplate-migratie en tests toegevoegd of aangepast om de werking van de functionaliteit te controleren.",
+    "gekoppelde_issues": ["#398", "#421"],
+    "wijzigingstype": ["Feature"],
+    "onderdelen": [
+      "Netmap",
+      "Mindmap",
+      "NodeTemplates",
+      "NodeTypes",
+      "NetmapToolbar",
+      "Frontend",
+      "Backend",
+      "Database"
+    ],
+    "toegevoegd_verbeterd": "Gebruikers kunnen NodeTemplates aanmaken, bewerken en verwijderen. NodeTemplates kunnen organisatiebreed beschikbaar worden gemaakt of specifiek aan een intervention worden gekoppeld. De NetmapToolbar is toegevoegd buiten het canvas, zodat deze het canvas niet overlapt en de beschikbare werkruimte optimaal wordt benut. De toolbar bevat functionaliteiten voor copy, paste, zoom in, zoom out en fit view. Daarnaast is beveiliging toegevoegd voor het verwijderen van NodeTemplates die nog aan nodes gekoppeld zijn.",
+    "migrations": "Er zijn wijzigingen aangebracht aan de NodeTemplate-migratie om de nieuwe mogelijkheden voor het beheren en koppelen van NodeTemplates te ondersteunen.",
+    "automated_tests": [
+      "Backend tests pass (pytest in backend/)",
+      "Tests added or updated"
+    ],
+    "preconditions": [
+      "De backend en frontend draaien zonder fouten.",
+      "De database is bereikbaar en bevat de benodigde gegevens.",
+      "De gebruiker is ingelogd en heeft voldoende rechten om NodeTemplates te beheren.",
+      "Er is minimaal één bestaande NodeTemplate beschikbaar om te bewerken.",
+      "Er is een NodeTemplate beschikbaar die nog niet aan nodes gekoppeld is om het verwijderen te testen.",
+      "Er is eventueel een NodeTemplate beschikbaar die wel aan nodes gekoppeld is om de verwijderbeveiliging te testen.",
+      "Er is een intervention beschikbaar waarvan de Netmap geopend kan worden.",
+      "De gebruiker heeft een stabiele internetverbinding."
+    ],
+    "testscenario_s": [
+      {
+        "titel": "NetmapToolbar controleren",
+        "stappen": [
+          "Open de Netmap-pagina.",
+          "Controleer of de NetmapToolbar boven het canvas wordt weergegeven.",
+          "Controleer of de toolbar buiten het canvas staat en niet over de Netmap heen valt.",
+          "Controleer of het canvas correct wordt weergegeven en voldoende ruimte heeft."
+        ],
+        "verwacht_resultaat": "De NetmapToolbar wordt boven het canvas weergegeven en overlapt het canvas niet. Het canvas blijft correct functioneren."
+      },
+      {
+        "titel": "Toolbarfunctionaliteiten testen",
+        "stappen": [
+          "Test de knoppen Copy, Paste, Zoom in, Zoom out en Fit view.",
+          "Selecteer en versleep verschillende nodes."
+        ],
+        "verwacht_resultaat": "De toolbarfunctionaliteiten werken zoals verwacht en nodes kunnen nog steeds worden geselecteerd, verplaatst en bewerkt."
+      },
+      {
+        "titel": "NodeTemplate aanmaken",
+        "stappen": [
+          "Open de NodeTemplate-sidebar.",
+          "Maak een nieuwe NodeTemplate aan.",
+          "Controleer of deze correct wordt opgeslagen en weergegeven."
+        ],
+        "verwacht_resultaat": "De nieuwe NodeTemplate wordt succesvol aangemaakt en verschijnt in de templatelijst."
+      },
+      {
+        "titel": "NodeTemplate bewerken",
+        "stappen": [
+          "Selecteer een bestaande NodeTemplate.",
+          "Bewerk de eigenschappen.",
+          "Sla de wijzigingen op."
+        ],
+        "verwacht_resultaat": "De wijzigingen worden correct opgeslagen en weergegeven."
+      },
+      {
+        "titel": "NodeTemplate verwijderen",
+        "stappen": [
+          "Selecteer een NodeTemplate die niet aan nodes gekoppeld is.",
+          "Verwijder de NodeTemplate.",
+          "Controleer of deze uit de lijst verdwijnt."
+        ],
+        "verwacht_resultaat": "De NodeTemplate wordt succesvol verwijderd."
+      },
+      {
+        "titel": "Verwijderbeveiliging van gekoppelde NodeTemplates",
+        "stappen": [
+          "Selecteer een NodeTemplate die nog aan nodes gekoppeld is.",
+          "Probeer deze te verwijderen."
+        ],
+        "verwacht_resultaat": "De NodeTemplate kan niet zomaar worden verwijderd en de gebruiker krijgt een melding dat er nog koppelingen bestaan."
+      },
+      {
+        "titel": "Sidebar en pop-ups controleren",
+        "stappen": [
+          "Open en sluit de sidebar.",
+          "Open verschillende pop-ups.",
+          "Controleer de werking van de bestaande functionaliteiten."
+        ],
+        "verwacht_resultaat": "De sidebar en bijbehorende pop-ups blijven correct functioneren."
+      }
+    ],
+    "verwachte_resultaten": [
+      "De NetmapToolbar wordt boven het canvas weergegeven.",
+      "De toolbar overlapt het canvas niet.",
+      "Copy, Paste, Zoom in, Zoom out en Fit view werken zoals verwacht.",
+      "Nodes kunnen worden geselecteerd, verplaatst en bewerkt.",
+      "Nieuwe NodeTemplates kunnen succesvol worden aangemaakt.",
+      "Bestaande NodeTemplates kunnen worden bewerkt.",
+      "NodeTemplates kunnen worden verwijderd wanneer er geen belemmerende koppelingen bestaan.",
+      "NodeTemplates die nog aan nodes gekoppeld zijn, kunnen niet zomaar worden verwijderd.",
+      "NodeTemplates kunnen organisatiebreed of specifiek voor een intervention beschikbaar worden gemaakt.",
+      "De sidebar en pop-ups blijven correct functioneren.",
+      "De backendtests slagen."
+    ],
+    "acceptatiecriteria": [
+      {
+        "tekst": "Als gebruiker wil ik dat de NetmapToolbar boven het canvas wordt weergegeven, zodat de toolbar het canvas niet overlapt en de beschikbare werkruimte optimaal wordt benut.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik de zoomknoppen kunnen gebruiken, zodat ik de Netmap kan vergroten, verkleinen en volledig in beeld kan brengen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik nodes kunnen kopiëren en plakken, zodat ik bestaande nodes eenvoudig kan dupliceren.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik nieuwe NodeTemplates kunnen aanmaken, zodat ik nieuwe soorten nodes aan de Netmap kan toevoegen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik bestaande NodeTemplates kunnen bewerken, zodat ik de eigenschappen van templates kan aanpassen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik NodeTemplates kunnen verwijderen wanneer deze niet meer in gebruik zijn.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik een melding krijgen wanneer een NodeTemplate nog aan nodes gekoppeld is, zodat ik deze niet onbedoeld kan verwijderen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat wijzigingen aan NodeTemplates correct worden opgeslagen en weergegeven.",
+        "voltooid": true
+      }
+    ],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Voor het onderscheid tussen verschillende soorten NodeTemplates heb ik overwogen om een extra type aan het SQLAlchemy-model NodeTemplate toe te voegen. Uiteindelijk heb ik hiervoor gekozen om dit niet te doen, omdat het type al wordt bepaald door de NodeType die aan de NodeTemplate gekoppeld is. Een extra type zou dezelfde informatie dubbel opslaan en daarmee onnodige complexiteit toevoegen. In plaats daarvan heb ik gebruikgemaakt van de bestaande structuur. Globale NodeTemplates hebben geen intervention_id nodig en kunnen binnen een organisatie worden hergebruikt. NodeTemplates die specifiek voor één Netmap bedoeld zijn, krijgen zowel een organization_id als een intervention_id. Hierdoor kunnen NodeTemplates op verschillende niveaus worden beheerd zonder extra redundante gegevens op te slaan.",
+    "reflectie": "Tijdens deze werkzaamheden heb ik mijn kennis van Vue.js en de structuur van de bestaande applicatie verder ontwikkeld. Ik heb gewerkt aan het verbeteren van de Netmap-interface, waaronder het positioneren van de toolbar buiten het canvas. Hierdoor heb ik geleerd hoe belangrijk de componentstructuur en de positionering van elementen zijn voor een overzichtelijke gebruikersinterface. Daarnaast heb ik gewerkt aan het aanmaken, bewerken en verwijderen van NodeTemplates. Hierdoor heb ik meer inzicht gekregen in hoe frontendcomponenten samenwerken met de backend en database. Ook heb ik geleerd rekening te houden met bestaande relaties tussen gegevens, bijvoorbeeld wanneer een NodeTemplate nog gekoppeld is aan nodes. Een belangrijk leerpunt was dat ik bij technische keuzes niet alleen moet kijken naar wat mogelijk is, maar ook naar wat daadwerkelijk nodig is. Door geen extra type aan NodeTemplate toe te voegen, heb ik dubbele informatie en onnodige complexiteit voorkomen. In volgende iteraties wil ik verder werken aan het overzien van de volledige codebase, het structureren van mijn code en het bewust onderbouwen van technische keuzes.",
+    "alternatieve_oplossingen": "Ik heb overwogen om een extra type aan NodeTemplate toe te voegen aan het SQLAlchemy-model, zodat verschillende soorten NodeTemplates expliciet onderscheiden konden worden. Dit heb ik niet gedaan, omdat de bestaande relatie met NodeType deze informatie al bevat. Een extra type zou redundant zijn. Daarom heb ik gekozen voor de bestaande structuur waarbij globale NodeTemplates alleen een organization_id nodig hebben en specifieke NodeTemplates daarnaast een intervention_id bevatten. Hierdoor kan onderscheid worden gemaakt tussen organisatiegebonden en intervention-specifieke NodeTemplates zonder dubbele informatie op te slaan.",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr_445_1.png",
+        "onderschrift": "Ik communiceer met mijn teamleden."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr_445_2.png",
+        "onderschrift": "Ik leg uit hoe de applicatie getest kan worden."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr_445_3.png",
+        "onderschrift": "De commits die ik heb gemaakt."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr_445_4.png",
+        "onderschrift": "Hier kan je zien dat ik reflecteer over wat ik heb geleerd."
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr_445_5.png",
+        "onderschrift": "Hier leg ik uit over mijn technische keuzes."
+      }
+    ],
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/445"
+  },
+  {
+    "id": "pr-490",
+    "nummer": 490,
+    "titel": "NodeTemplates beheren en NetmapToolbar toevoegen",
+    "fase": 2,
+    "beroepstaken": ["A-1", "C-1", "C-2", "D-1", "D-2", "G-c", "G-f"],
+    "beschrijving": "De functionaliteit voor het beheren van NodeTemplates is uitgebreid. Gebruikers kunnen NodeTemplates aanmaken voor een volledige organisatie of voor een specifieke Netmap/intervention. Daarnaast is een NetmapToolbar toegevoegd waarmee gebruikers nodes kunnen kopiëren en plakken en de weergave van de Netmap kunnen aanpassen met zoomfuncties.",
+    "korte_beschrijving": "NodeTemplates kunnen worden aangemaakt, bewerkt en verwijderd. Daarnaast is een toolbar toegevoegd aan de Netmap met copy-, paste- en zoomfunctionaliteit.",
+    "bijdrage": "Binnen het team hebben we gewerkt aan het uitbreiden van de functionaliteit van de Netmap en het beheren van NodeTemplates. Mijn bijdrage bestond uit het implementeren van de functionaliteit waarmee NodeTemplates kunnen worden aangemaakt, bewerkt en verwijderd. Hierbij heb ik onderscheid gemaakt tussen globale NodeTemplates voor een organisatie en NodeTemplates die specifiek aan een intervention gekoppeld zijn. Daarnaast heb ik de NetmapToolbar toegevoegd met functionaliteiten voor copy, paste, zoom in, zoom out en fit view. Ook heb ik wijzigingen gemaakt aan de NodeTemplate-migratie en tests toegevoegd of aangepast om de werking van de functionaliteit te controleren.",
+    "gekoppelde_issues": ["#398", "#421"],
+    "wijzigingstype": ["Feature"],
+    "onderdelen": [
+      "Netmap",
+      "Mindmap",
+      "NodeTemplates",
+      "NodeTypes",
+      "NetmapToolbar",
+      "Frontend",
+      "Backend",
+      "Database"
+    ],
+    "toegevoegd_verbeterd": "Gebruikers kunnen NodeTemplates aanmaken, bewerken en verwijderen. NodeTemplates kunnen organisatiebreed beschikbaar worden gemaakt of specifiek aan een intervention worden gekoppeld. De NetmapToolbar is toegevoegd buiten het canvas, zodat deze het canvas niet overlapt en de beschikbare werkruimte optimaal wordt benut. De toolbar bevat functionaliteiten voor copy, paste, zoom in, zoom out en fit view. Daarnaast is beveiliging toegevoegd voor het verwijderen van NodeTemplates die nog aan nodes gekoppeld zijn.",
+    "migrations": "Er zijn wijzigingen aangebracht aan de NodeTemplate-migratie om de nieuwe mogelijkheden voor het beheren en koppelen van NodeTemplates te ondersteunen.",
+    "automated_tests": [
+      "Backend tests pass (pytest in backend/)",
+      "Tests added or updated"
+    ],
+    "preconditions": [
+      "De backend en frontend draaien zonder fouten.",
+      "De database is bereikbaar en bevat de benodigde gegevens.",
+      "De gebruiker is ingelogd en heeft voldoende rechten om NodeTemplates te beheren.",
+      "Er is minimaal één bestaande NodeTemplate beschikbaar om te bewerken.",
+      "Er is een NodeTemplate beschikbaar die nog niet aan nodes gekoppeld is om het verwijderen te testen.",
+      "Er is eventueel een NodeTemplate beschikbaar die wel aan nodes gekoppeld is om de verwijderbeveiliging te testen.",
+      "Er is een intervention beschikbaar waarvan de Netmap geopend kan worden.",
+      "De gebruiker heeft een stabiele internetverbinding."
+    ],
+    "testscenario_s": [
+      {
+        "titel": "NetmapToolbar controleren",
+        "stappen": [
+          "Open de Netmap-pagina.",
+          "Controleer of de NetmapToolbar boven het canvas wordt weergegeven.",
+          "Controleer of de toolbar buiten het canvas staat en niet over de Netmap heen valt.",
+          "Controleer of het canvas correct wordt weergegeven en voldoende ruimte heeft."
+        ],
+        "verwacht_resultaat": "De NetmapToolbar wordt boven het canvas weergegeven en overlapt het canvas niet. Het canvas blijft correct functioneren."
+      },
+      {
+        "titel": "Toolbarfunctionaliteiten testen",
+        "stappen": [
+          "Test de knoppen Copy, Paste, Zoom in, Zoom out en Fit view.",
+          "Selecteer en versleep verschillende nodes."
+        ],
+        "verwacht_resultaat": "De toolbarfunctionaliteiten werken zoals verwacht en nodes kunnen nog steeds worden geselecteerd, verplaatst en bewerkt."
+      },
+      {
+        "titel": "NodeTemplate aanmaken",
+        "stappen": [
+          "Open de NodeTemplate-sidebar.",
+          "Maak een nieuwe NodeTemplate aan.",
+          "Controleer of deze correct wordt opgeslagen en weergegeven."
+        ],
+        "verwacht_resultaat": "De nieuwe NodeTemplate wordt succesvol aangemaakt en verschijnt in de templatelijst."
+      },
+      {
+        "titel": "NodeTemplate bewerken",
+        "stappen": [
+          "Selecteer een bestaande NodeTemplate.",
+          "Bewerk de eigenschappen.",
+          "Sla de wijzigingen op."
+        ],
+        "verwacht_resultaat": "De wijzigingen worden correct opgeslagen en weergegeven."
+      },
+      {
+        "titel": "NodeTemplate verwijderen",
+        "stappen": [
+          "Selecteer een NodeTemplate die niet aan nodes gekoppeld is.",
+          "Verwijder de NodeTemplate.",
+          "Controleer of deze uit de lijst verdwijnt."
+        ],
+        "verwacht_resultaat": "De NodeTemplate wordt succesvol verwijderd."
+      },
+      {
+        "titel": "Verwijderbeveiliging van gekoppelde NodeTemplates",
+        "stappen": [
+          "Selecteer een NodeTemplate die nog aan nodes gekoppeld is.",
+          "Probeer deze te verwijderen."
+        ],
+        "verwacht_resultaat": "De NodeTemplate kan niet zomaar worden verwijderd en de gebruiker krijgt een melding dat er nog koppelingen bestaan."
+      },
+      {
+        "titel": "Sidebar en pop-ups controleren",
+        "stappen": [
+          "Open en sluit de sidebar.",
+          "Open verschillende pop-ups.",
+          "Controleer de werking van de bestaande functionaliteiten."
+        ],
+        "verwacht_resultaat": "De sidebar en bijbehorende pop-ups blijven correct functioneren."
+      }
+    ],
+    "verwachte_resultaten": [
+      "De NetmapToolbar wordt boven het canvas weergegeven.",
+      "De toolbar overlapt het canvas niet.",
+      "Copy, Paste, Zoom in, Zoom out en Fit view werken zoals verwacht.",
+      "Nodes kunnen worden geselecteerd, verplaatst en bewerkt.",
+      "Nieuwe NodeTemplates kunnen succesvol worden aangemaakt.",
+      "Bestaande NodeTemplates kunnen worden bewerkt.",
+      "NodeTemplates kunnen worden verwijderd wanneer er geen belemmerende koppelingen bestaan.",
+      "NodeTemplates die nog aan nodes gekoppeld zijn, kunnen niet zomaar worden verwijderd.",
+      "NodeTemplates kunnen organisatiebreed of specifiek voor een intervention beschikbaar worden gemaakt.",
+      "De sidebar en pop-ups blijven correct functioneren.",
+      "De backendtests slagen."
+    ],
+    "acceptatiecriteria": [
+      {
+        "tekst": "Als gebruiker wil ik dat de NetmapToolbar boven het canvas wordt weergegeven, zodat de toolbar het canvas niet overlapt en de beschikbare werkruimte optimaal wordt benut.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik de zoomknoppen kunnen gebruiken, zodat ik de Netmap kan vergroten, verkleinen en volledig in beeld kan brengen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik nodes kunnen kopiëren en plakken, zodat ik bestaande nodes eenvoudig kan dupliceren.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik nieuwe NodeTemplates kunnen aanmaken, zodat ik nieuwe soorten nodes aan de Netmap kan toevoegen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik bestaande NodeTemplates kunnen bewerken, zodat ik de eigenschappen van templates kan aanpassen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik NodeTemplates kunnen verwijderen wanneer deze niet meer in gebruik zijn.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik een melding krijgen wanneer een NodeTemplate nog aan nodes gekoppeld is, zodat ik deze niet onbedoeld kan verwijderen.",
+        "voltooid": true
+      },
+      {
+        "tekst": "Als gebruiker wil ik dat wijzigingen aan NodeTemplates correct worden opgeslagen en weergegeven.",
+        "voltooid": true
+      }
+    ],
+    "browsers": ["Firefox"],
+    "technische_keuzes": "Voor het onderscheid tussen verschillende soorten NodeTemplates heb ik overwogen om een extra type aan het SQLAlchemy-model NodeTemplate toe te voegen. Uiteindelijk heb ik hiervoor gekozen om dit niet te doen, omdat het type al wordt bepaald door de NodeType die aan de NodeTemplate gekoppeld is. Een extra type zou dezelfde informatie dubbel opslaan en daarmee onnodige complexiteit toevoegen. In plaats daarvan heb ik gebruikgemaakt van de bestaande structuur. Globale NodeTemplates hebben geen intervention_id nodig en kunnen binnen een organisatie worden hergebruikt. NodeTemplates die specifiek voor één Netmap bedoeld zijn, krijgen zowel een organization_id als een intervention_id. Hierdoor kunnen NodeTemplates op verschillende niveaus worden beheerd zonder extra redundante gegevens op te slaan.",
+    "reflectie": "Tijdens deze werkzaamheden heb ik mijn kennis van Vue.js en de structuur van de bestaande applicatie verder ontwikkeld. Ik heb gewerkt aan het verbeteren van de Netmap-interface, waaronder het positioneren van de toolbar buiten het canvas. Hierdoor heb ik geleerd hoe belangrijk de componentstructuur en de positionering van elementen zijn voor een overzichtelijke gebruikersinterface. Daarnaast heb ik gewerkt aan het aanmaken, bewerken en verwijderen van NodeTemplates. Hierdoor heb ik meer inzicht gekregen in hoe frontendcomponenten samenwerken met de backend en database. Ook heb ik geleerd rekening te houden met bestaande relaties tussen gegevens, bijvoorbeeld wanneer een NodeTemplate nog gekoppeld is aan nodes. Een belangrijk leerpunt was dat ik bij technische keuzes niet alleen moet kijken naar wat mogelijk is, maar ook naar wat daadwerkelijk nodig is. Door geen extra type aan NodeTemplate toe te voegen, heb ik dubbele informatie en onnodige complexiteit voorkomen. In volgende iteraties wil ik verder werken aan het overzien van de volledige codebase, het structureren van mijn code en het bewust onderbouwen van technische keuzes.",
+    "alternatieve_oplossingen": "Ik heb overwogen om een extra type aan NodeTemplate toe te voegen aan het SQLAlchemy-model, zodat verschillende soorten NodeTemplates expliciet onderscheiden konden worden. Dit heb ik niet gedaan, omdat de bestaande relatie met NodeType deze informatie al bevat. Een extra type zou redundant zijn. Daarom heb ik gekozen voor de bestaande structuur waarbij globale NodeTemplates alleen een organization_id nodig hebben en specifieke NodeTemplates daarnaast een intervention_id bevatten. Hierdoor kan onderscheid worden gemaakt tussen organisatiegebonden en intervention-specifieke NodeTemplates zonder dubbele informatie op te slaan.",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/pr_490_3.png",
+        "onderschrift": "Hierbij een foto waarbij ik wordt bekritiseerd"
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr_490_2.png",
+        "onderschrift": "Hierbij een foto van het product"
+      },
+      {
+        "bestand": "assets/screenshots/fase_2/pr_490_1.png",
+        "onderschrift": "Hierbij een foto waarbij ik mijn technische keuze uitleg"
+      }
+    ],
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/490"
+  }
+]

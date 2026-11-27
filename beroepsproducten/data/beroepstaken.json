@@ -1,0 +1,47 @@
+[
+  {
+    "id": "A-1",
+    "titel": "Probleemanalyse",
+    "beschrijving": "Het analyseren van een probleem, het vaststellen van de behoeften en het onderzoeken van de context en mogelijke oplossingen."
+  },
+  {
+    "id": "G-a",
+    "titel": "Communiceren",
+    "beschrijving": "Het duidelijk communiceren met collega's, begeleiders en andere betrokkenen over werkzaamheden, voortgang en technische keuzes."
+  },
+  {
+    "id": "G-c",
+    "titel": "Kritisch, onderzoekend en methodisch werken",
+    "beschrijving": "Het onderzoeken van vraagstukken, beoordelen van informatie en onderbouwen van keuzes met een gestructureerde werkwijze."
+  },
+  {
+    "id": "G-f",
+    "titel": "Leren leren",
+    "beschrijving": "Het reflecteren op mijn eigen ontwikkeling, herkennen van leerbehoeften en zelfstandig verbeteren van mijn professionele vaardigheden."
+  },
+  {
+    "id": "C-1",
+    "titel": "Software ontwerpen",
+    "beschrijving": "Het ontwerpen van softwareoplossingen en het vertalen van functionele en technische eisen naar een passend ontwerp."
+  },
+  {
+    "id": "C-2",
+    "titel": "Datamodel en database ontwerpen",
+    "beschrijving": "Het ontwerpen en implementeren van datamodellen en databases die aansluiten op de behoeften en structuur van de applicatie."
+  },
+  {
+    "id": "D-1",
+    "titel": "Software realiseren",
+    "beschrijving": "Het ontwikkelen en implementeren van softwarefunctionaliteiten binnen DTime, waarbij gebruik wordt gemaakt van passende programmeertalen, frameworks en ontwikkelmethoden."
+  },
+  {
+    "id": "D-2",
+    "titel": "Testen en evalueren",
+    "beschrijving": "Het controleren en testen van gerealiseerde software om te beoordelen of deze voldoet aan de gestelde eisen en correct functioneert."
+  },
+  {
+    "id": "F-1",
+    "titel": "Ontwikkelprocessen beheren",
+    "beschrijving": "Het organiseren en beheren van ontwikkelwerkzaamheden met behulp van versiebeheer, planning, samenwerking en ontwikkelprocessen."
+  }
+]

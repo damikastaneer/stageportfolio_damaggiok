@@ -1,0 +1,36 @@
+[
+  {
+    "id": "pr-reviews-001",
+    "titel": "Code reviews en feedback op Pull Requests",
+    "fase": 2,
+    "beroepstaken": ["G-a", "G-c"],
+    "type": ["Code Review", "Feedback"],
+    "beschrijving": "Het beoordelen van Pull Requests van teamleden en het geven van inhoudelijke feedback op voorgestelde codewijzigingen.",
+    "bijdrage": "Ik heb Pull Requests van teamleden beoordeeld, opmerkingen geplaatst en waar nodig Request Changes ingediend. Hierbij heb ik verbeterpunten aangegeven en toegelicht waarom bepaalde aanpassingen nodig waren.",
+    "reflectie": "Door deel te nemen aan code reviews heb ik geleerd om kritischer naar code te kijken en mijn feedback duidelijker te formuleren. Ik heb ervaren dat goede communicatie en inhoudelijke onderbouwing belangrijk zijn om samen de kwaliteit en onderhoudbaarheid van de software te verbeteren.",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/review_1.png",
+        "onderschrift": "Hierbij een foto als bewijs dat ik kritisch naar de code van teamleden kijk en daarop gericht feedback op geef en veranderingen verwacht."
+      }
+    ],
+    "gitea_url": ""
+  },
+  {
+    "id": "CodeReview",
+    "titel": "Code reviews en het onderbouwen van technische keuzes",
+    "fase": 2,
+    "beroepstaken": ["G-a", "G-c"],
+    "type": ["Code Review", "Technische onderbouwing"],
+    "beschrijving": "Tijdens code reviews heb ik Pull Requests van teamleden beoordeeld en feedback ontvangen op mijn eigen implementaties. Hierbij moest ik mijn technische keuzes toelichten en verdedigen.",
+    "bijdrage": "Ik heb deelgenomen aan code reviews waarbij ik mijn code en voorgestelde oplossingen moest toelichten. Wanneer er vragen of opmerkingen kwamen over mijn implementatie, heb ik mijn technische keuzes onderbouwd en uitgelegd waarom ik voor een bepaalde oplossing had gekozen. Hierbij heb ik rekening gehouden met alternatieven, onderhoudbaarheid en de bestaande architectuur van DTime. Daarnaast heb ik zelf feedback gegeven op Pull Requests van teamleden.",
+    "reflectie": "Door deel te nemen aan code reviews heb ik geleerd dat het niet voldoende is om alleen een oplossing te implementeren. Ik moet ook kunnen uitleggen waarom ik bepaalde technische keuzes maak en welke alternatieven mogelijk zijn. Het verdedigen van mijn keuzes heeft mij geholpen om kritischer naar mijn eigen code te kijken en mijn technische kennis beter te onderbouwen. Daarnaast heb ik geleerd om open te staan voor feedback en verschillende oplossingen tegen elkaar af te wegen.",
+    "screenshots": [
+      {
+        "bestand": "assets/screenshots/fase_2/code_review_1.png",
+        "onderschrift": "Hierbij een foto van de comments die ik heb geplaatst over de codereview. Er zijn gelijk ook issues gemaakt voor elke comment."
+      }
+    ],
+    "gitea_url": "https://git.inpaqt.nl/Inpaqt/dtime_stage/pulls/243"
+  }
+]

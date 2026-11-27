@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DTime | Beroepstaak</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="js/beroepstaak.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">D</div>
+
+          <div>
+            <h2>DTime</h2>
+            <span>Stageportfolio</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <span class="sidebar-label">PORTFOLIO</span>
+
+          <a href="index.html#dashboard" class="nav-item">
+            <span>◫</span>
+            Dashboard
+          </a>
+
+          <a href="index.html#fase1" class="nav-item">
+            <span>01</span>
+            Fase 1
+          </a>
+
+          <a href="index.html#fase2" class="nav-item">
+            <span>02</span>
+            Fase 2
+          </a>
+        </div>
+
+        <div class="sidebar-section">
+          <span class="sidebar-label">WERKZAAMHEDEN</span>
+
+          <a href="index.html#bewijsstukken" class="nav-item">
+            <span>▤</span>
+            Bewijsstukken
+          </a>
+
+          <a href="index.html#beroepstaken" class="nav-item active">
+            <span>✓</span>
+            Beroepstaken
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="profile-avatar">DK</div>
+
+          <div>
+            <strong>Damaggio Kastaneer</strong>
+            <span>HBO-ICT · Software Engineering</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="topbar">
+          <div>
+            <span class="breadcrumb">
+              Portfolio / Beroepstaken /
+              <span id="breadcrumb-task">Laden...</span>
+            </span>
+
+            <h1>Beroepstaak</h1>
+          </div>
+
+          <div class="topbar-right">
+            <span class="status-indicator"></span>
+            <span>Inpaqt B.V. · DTime</span>
+          </div>
+        </header>
+
+        <!-- BACK BUTTON -->
+        <a href="index.html#beroepstaken" class="task-back">
+          ← Terug naar beroepstaken
+        </a>
+
+        <!-- TASK INFORMATION -->
+        <section class="task-detail-header">
+          <span class="eyebrow">HBO-ICT · PROFESSIONELE TAAK</span>
+
+          <h2 id="task-title">Beroepstaak laden...</h2>
+
+          <p id="task-description">
+            De beschrijving van deze beroepstaak wordt geladen.
+          </p>
+        </section>
+
+        <!-- EVIDENCE SECTION -->
+        <section class="task-evidence-section">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">MIJN BIJDRAGEN</span>
+
+              <h2>Bewijsstukken</h2>
+
+              <p>
+                Bekijk de bewijsstukken die bij deze beroepstaak horen. De
+                bewijsstukken zijn verdeeld over de twee stagefasen.
+              </p>
+            </div>
+          </div>
+
+          <!-- PHASE TABS -->
+          <div class="task-phase-tabs">
+            <button class="task-phase-tab active" type="button" data-phase="1">
+              Fase 1
+            </button>
+
+            <button class="task-phase-tab" type="button" data-phase="2">
+              Fase 2
+            </button>
+          </div>
+
+          <!-- FILTERS -->
+          <div class="task-evidence-filters">
+            <div class="task-search-wrapper">
+              <span class="search-icon">⌕</span>
+
+              <input
+                type="search"
+                id="evidence-search"
+                placeholder="Zoek op titel of nummer..."
+              />
+            </div>
+
+            <select id="evidence-type">
+              <option value="all">Alle bewijstypes</option>
+
+              <option value="pr">Pull Requests</option>
+
+              <option value="issue">Issues</option>
+
+              <option value="document">Documenten</option>
+            </select>
+
+            <button
+              type="button"
+              id="reset-evidence-filters"
+              class="filter-reset"
+            >
+              Wissen
+            </button>
+          </div>
+
+          <!-- RESULTS -->
+          <div class="task-evidence-results">
+            <div class="task-evidence-heading">
+              <div>
+                <h3 id="selected-phase-title">Fase 1</h3>
+                <p>Overzicht van mijn bewijsstukken</p>
+              </div>
+
+              <span id="evidence-count"> 0 bewijsstukken </span>
+            </div>
+
+            <!-- EVIDENCE TABLE -->
+            <!-- TABLE PAGINATION CONTROLS -->
+            <div class="table-pagination">
+              <div class="pagination-size">
+                <label for="rows-per-page">Rijen per pagina:</label>
+
+                <select id="rows-per-page">
+                  <option value="5" selected>5</option>
+                  <option value="10">10</option>
+                  <option value="20">20</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+
+              <div class="pagination-navigation">
+                <span id="pagination-info"> 0–0 van 0 bewijsstukken </span>
+
+                <button
+                  type="button"
+                  id="previous-page"
+                  class="pagination-button"
+                  disabled
+                >
+                  ← Vorige
+                </button>
+
+                <span id="current-page"> 1 / 1 </span>
+
+                <button
+                  type="button"
+                  id="next-page"
+                  class="pagination-button"
+                  disabled
+                >
+                  Volgende →
+                </button>
+              </div>
+            </div>
+            <div id="evidence-table-container" class="table-container">
+              <table class="task-evidence-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Nummer</th>
+                    <th>Titel</th>
+                    <th>Beschrijving</th>
+                  </tr>
+                </thead>
+
+                <tbody id="task-evidence-list">
+                  <tr>
+                    <td colspan="5" class="evidence-loading">
+                      Bewijsstukken laden...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="evidence-empty" class="evidence-empty" hidden>
+              <div class="empty-icon">⌕</div>
+
+              <h3>Geen bewijsstukken gevonden</h3>
+
+              <p>
+                Er zijn geen bewijsstukken die overeenkomen met je zoekopdracht
+                of filters.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <span>DTime Stageportfolio</span>
+
+          <span>Damaggio Kastaneer · HBO-ICT</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
